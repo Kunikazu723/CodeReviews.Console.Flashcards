@@ -15,11 +15,11 @@ namespace Flashcards.Kunikazu723.DAOs
             _connectionString = connectionString;
         }
 
-        internal void InsertItem(Stack stack)
+        internal int InsertItem(Stack stack)
         {
-            var sql = "INSERT INTO Stacks (Name) VALUES (@Name)";
+            var sql = "INSERT INTO Stacks (Name) OUTPUT INSERTED.Id VALUES (@Name)";
             using var connection = new SqlConnection(_connectionString);
-            connection.Execute(sql, stack);
+            return connection.ExecuteScalar<int>(sql, stack);
         }
 
         internal Stack? GetItemByName(string stackName)
@@ -36,18 +36,18 @@ namespace Flashcards.Kunikazu723.DAOs
             return connection.Query<Stack>(sql).ToList();
         }
 
-        internal void UpdateItem(Stack newItem)
+        internal int UpdateItem(Stack newItem)
         {
             var sql = "UPDATE Stacks SET Name = @Name WHERE Id = @Id";
             using var connection = new SqlConnection(_connectionString);
-            connection.Execute(sql, newItem);
+            return connection.Execute(sql, newItem);
         }
 
-        internal void DeleteItemByName(Stack stackToBeDeleted)
+        internal int DeleteItemByName(Stack stackToBeDeleted)
         {
             var sql = "DELETE FROM Stacks WHERE Name = @Name";
             using var connection = new SqlConnection(_connectionString);
-            connection.Execute(sql, stackToBeDeleted);
+            return connection.Execute(sql, stackToBeDeleted);
         }
     }
 }

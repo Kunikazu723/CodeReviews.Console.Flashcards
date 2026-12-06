@@ -57,6 +57,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             var stacks = _stacksDao
                 .GetAllItems()
                 .OrderByDescending(stack => stack.CreatedAt);
+            if (stacks.Count() == 0)
+            {
+                DisplayColoredMessage("No stacks available", Color.Yellow);
+                return;
+            }
 
             var table = new Table()
                 .Title("Available stacks")
@@ -88,15 +93,18 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 .AddRow(stackToBeDeleted.Name, stackToBeDeleted.CreatedAt.ToString());
             AnsiConsole.Write(table);
             bool confirmDeletion = AnsiConsole.Confirm("Delete this stack permanently?", false);
-            if (confirmDeletion)
-            {
-                _stacksDao.DeleteItemByName(stackToBeDeleted);
-                DisplayColoredMessage($"Stack {stackName} permanently deleted", Color.Green);
-            }
-            else
+            if (!confirmDeletion)
             {
                 DisplayColoredMessage("Deletion cancelled", Color.Red);
+                return;
             }
+
+            var rowsAffected = _stacksDao.DeleteItemByName(stackToBeDeleted);
+            if (rowsAffected > 0)
+                DisplayColoredMessage($"Stack {stackName} permanently deleted", Color.Green);
+            else
+                DisplayColoredMessage($"Something went wrong\nNo changes were made", Color.Red);
+                
         }
         internal void UpdateStack()
         {
