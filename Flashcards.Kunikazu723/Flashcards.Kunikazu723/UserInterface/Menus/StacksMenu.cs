@@ -53,7 +53,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             }
         }
         internal void DisplayAllStacks()
-            {
+        {
             var stacks = _stacksDao
                 .GetAllItems()
                 .OrderByDescending(stack => stack.CreatedAt);
@@ -67,11 +67,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             }
             AnsiConsole.Write(table);
         }
-            
+
         internal void DeleteStackByName()
         {
             DisplayAllStacks();
-            
+
             Console.WriteLine();
 
             var stackName = AnsiConsole.Ask<string>("[yellow]Enter the stack [blue]Name[/] you wish to [bold red]delete[/][/]");
@@ -80,7 +80,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             {
                 DisplayColoredMessage($"Stack by the name {stackName} not found", Color.Red);
                 return;
-        }
+            }
 
             var table = new Table()
                 .Title("Stack to be deleted")
@@ -89,7 +89,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             AnsiConsole.Write(table);
             bool confirmDeletion = AnsiConsole.Confirm("Delete this stack permanently?", false);
             if (confirmDeletion)
-        {
+            {
                 _stacksDao.DeleteItemByName(stackToBeDeleted);
                 DisplayColoredMessage($"Stack {stackName} permanently deleted", Color.Green);
             }
