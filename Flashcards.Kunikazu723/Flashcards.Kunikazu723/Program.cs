@@ -12,10 +12,14 @@ string connectionString = config.GetConnectionString("DefaultConnection")
     ?? throw new ArgumentException("Connection string is null");
 
 var stacksDao = new StacksDAO(connectionString);
+var flashcardsDao = new FlashcardsDao(connectionString);
 
 var mainMenu = new MainMenu();
+
 var stacksMenu = new StacksMenu(stacksDao);
-var flashcardsMenu = new FlashcardsMenu();
+var flashcardsMenu = new FlashcardsMenu(flashcardsDao, stacksDao);
+
 var studyMenu = new StudyMenu();
+
 var userInteface = new UserInterface(mainMenu, stacksMenu, flashcardsMenu, studyMenu);
 userInteface.MainMenu();
