@@ -1,4 +1,5 @@
 ﻿using Flashcards.Kunikazu723.UserInterface.Menus;
+using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
 using Spectre.Console;
 using System;
 using System.Collections.Generic;
@@ -36,10 +37,10 @@ namespace Flashcards.Kunikazu723.UserInterface
                             StudyArea();
                             break;
                         case Enums.MainMenuOptions.ManageStacks:
-                            ManageStacks();
+                            CrudMenu(_stacksMenu);
                             break;
                         case Enums.MainMenuOptions.ManageFlashcards:
-                            ManageFlashcards();
+                            CrudMenu(_flashcardsMenu);
                             break;
                         case Enums.MainMenuOptions.Exit:
                             return;
@@ -55,6 +56,42 @@ namespace Flashcards.Kunikazu723.UserInterface
             }
         }
 
+
+
+
+        private void CrudMenu(CrudMenuBase subMenu)
+        {
+            while (true)
+            {
+                Console.Clear();
+                DisplayBanner(subMenu.BannerText);
+
+                var crudMenuOption = subMenu.GetUserOption();
+                switch (crudMenuOption)
+                {
+                    case Enums.CrudOptions.Insert:
+                        subMenu.ItemInsertion();
+                        break;
+                    case Enums.CrudOptions.GetAll:
+                        subMenu.ItemViewing();
+                        break;
+                    case Enums.CrudOptions.Update:
+                        subMenu.ItemUpdating();
+                        break;
+                    case Enums.CrudOptions.Delete:
+                        subMenu.ItemDeletion();
+                        break;
+                    case Enums.CrudOptions.Cancel:
+                        return;
+                    default:
+                        AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
+                        break;
+                }
+                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+                Console.ReadKey();
+            }
+        }
+
         private void DisplayBanner(string text)
         {
             Console.Clear();
@@ -65,7 +102,35 @@ namespace Flashcards.Kunikazu723.UserInterface
 
         private void ManageFlashcards()
         {
-            throw new NotImplementedException();
+            while (true)
+            {
+                Console.Clear();
+                DisplayBanner("Manage Flashcards");
+
+                var stacksMenuOption = _stacksMenu.GetUserOption();
+                switch (stacksMenuOption)
+                {
+                    case Enums.CrudOptions.Insert:
+                        _stacksMenu.ItemInsertion();
+                        break;
+                    case Enums.CrudOptions.GetAll:
+                        _stacksMenu.ItemViewing();
+                        break;
+                    case Enums.CrudOptions.Update:
+                        _stacksMenu.ItemUpdating();
+                        break;
+                    case Enums.CrudOptions.Delete:
+                        _stacksMenu.ItemDeletion();
+                        break;
+                    case Enums.CrudOptions.Cancel:
+                        return;
+                    default:
+                        AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
+                        break;
+                }
+                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+                Console.ReadKey();
+            }
         }
 
         private void StudyArea()
@@ -84,16 +149,16 @@ namespace Flashcards.Kunikazu723.UserInterface
                 switch (stacksMenuOption)
                 {
                     case Enums.CrudOptions.Insert:
-                        _stacksMenu.InsertNewStack();
+                        _stacksMenu.ItemInsertion();
                         break;
                     case Enums.CrudOptions.GetAll:
-                        _stacksMenu.DisplayAllStacks();
+                        _stacksMenu.ItemViewing();
                         break;
                     case Enums.CrudOptions.Update:
-                        _stacksMenu.UpdateStack();
+                        _stacksMenu.ItemUpdating();
                         break;
                     case Enums.CrudOptions.Delete:
-                        _stacksMenu.DeleteStackByName();
+                        _stacksMenu.ItemDeletion();
                         break;
                     case Enums.CrudOptions.Cancel:
                         return;
@@ -104,7 +169,6 @@ namespace Flashcards.Kunikazu723.UserInterface
                 AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
                 Console.ReadKey();
             }
-
         }
     }
 }

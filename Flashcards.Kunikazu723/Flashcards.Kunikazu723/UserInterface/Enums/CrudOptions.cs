@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.UserInterface.Enums
 {
-    internal enum CrudOptions
+    public enum CrudOptions
     {
         Insert,
         GetAll,

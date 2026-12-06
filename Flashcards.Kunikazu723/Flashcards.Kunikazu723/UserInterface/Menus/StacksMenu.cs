@@ -5,11 +5,13 @@ using Flashcards.Kunikazu723.Models;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.Data.SqlClient;
+using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
 
 namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
-    internal class StacksMenu
+    public class StacksMenu : CrudMenuBase
     {
+        public override string BannerText { get; } = "Manage Stacks";
         private readonly StacksDAO _stacksDao;
 
         public StacksMenu(StacksDAO stacksDao)
@@ -17,7 +19,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             _stacksDao = stacksDao;
         }
 
-        private static string GetLabel(CrudOptions option) => option switch
+        public override string GetLabel(CrudOptions option) => option switch
         {
             CrudOptions.Insert => "Create new Stack",
             CrudOptions.GetAll => "Show All Stacks",
@@ -27,15 +29,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             _ => throw new NotImplementedException()
         };
 
-        internal CrudOptions GetUserOption()
-        {
-            return AnsiConsole.Prompt(
-                new SelectionPrompt<CrudOptions>()
-                .AddChoices(Enum.GetValues<CrudOptions>())
-                .UseConverter(GetLabel));
-        }
-
-        internal void InsertNewStack()
+        public override void ItemInsertion()
         {
             var stackName = AnsiConsole.Ask<string>("[bold yellow]Enter new stack name[/]");
             try
@@ -52,7 +46,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 DisplayColoredMessage("ERROR: Name must be UNIQUE\n", Color.Red);
             }
         }
-        internal void DisplayAllStacks()
+        public override void ItemViewing()
         {
             var stacks = _stacksDao
                 .GetAllItems()
@@ -73,9 +67,9 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             AnsiConsole.Write(table);
         }
 
-        internal void DeleteStackByName()
+        public override void ItemDeletion()
         {
-            DisplayAllStacks();
+            ItemViewing();
 
             Console.WriteLine();
 
@@ -104,11 +98,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 DisplayColoredMessage($"Stack {stackName} permanently deleted", Color.Green);
             else
                 DisplayColoredMessage($"Something went wrong\nNo changes were made", Color.Red);
-                
+
         }
-        internal void UpdateStack()
+        public override void ItemUpdating()
         {
-            DisplayAllStacks();
+            ItemViewing();
             var stackName = AnsiConsole.Ask<string>("Which stack do you wish to update?");
             var stack = _stacksDao.GetItemByName(stackName);
             if (stack is null)
@@ -142,9 +136,9 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             DisplayColoredMessage("Stack Updated successfully", Color.Green);
         }
 
-        internal void DisplayColoredMessage(string message, Color color)
+        public void DisplayColoredMessage(string message, Color color)
         {
-            AnsiConsole.Write(new Text(message+"\n", color));
+            AnsiConsole.Write(new Text(message + "\n", color));
         }
     }
 }

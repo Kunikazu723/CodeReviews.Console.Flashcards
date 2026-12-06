@@ -8,7 +8,7 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.DAOs
 {
-    internal class FlashcardsDao
+    public class FlashcardsDao
     {
         private readonly string _connectionString;
         public FlashcardsDao(string connectionString)

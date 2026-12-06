@@ -1,17 +1,22 @@
 ﻿using Flashcards.Kunikazu723.DAOs;
 using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.Models;
+using Flashcards.Kunikazu723.UserInterface.Enums;
+using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
 using Spectre.Console;
 using System;
 using System.Collections.Generic;
+using System.Net.Sockets;
 using System.Text;
 
 namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
-    internal class FlashcardsMenu
+    public class FlashcardsMenu : CrudMenuBase
     {
         private readonly FlashcardsDao _flashcardsDao;
         private readonly IDatabaseReader<Stack> _stacksReader;
+
+        public override string BannerText { get; } = "Manage Flashcards";
 
         public FlashcardsMenu(FlashcardsDao flashcardsDao, IDatabaseReader<Stack> stacksReader)
         {
@@ -33,7 +38,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
         }
 
-        internal void InsertNewFlashcard()
+        public override void ItemInsertion()
         {
             Stack? targetStack = GetTargetStack();
             if (targetStack is null) 
@@ -63,19 +68,29 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             }
         }
 
-        internal void DeleteFlashcard()
+        public override void ItemDeletion()
         {
-
+            throw new NotImplementedException();
         }
 
-        internal void UpdateFlashcard()
+        public override void ItemUpdating()
         {
-
+            throw new NotImplementedException();
         }
 
-        internal void DisplayAllFlashcards()
+        public override void ItemViewing()
         {
-
+            throw new NotImplementedException();
         }
+
+        public override string GetLabel(CrudOptions option) => option switch
+        {
+            CrudOptions.Insert => "Insert New Flashcard",
+            CrudOptions.GetAll => "View All Flashcards",
+            CrudOptions.Update => "Update existing Flashcard",
+            CrudOptions.Delete => "Delete a Flashcard",
+            CrudOptions.Cancel => "Main Menu",
+            _ => throw new NotImplementedException(),
+        };
     }
 }
