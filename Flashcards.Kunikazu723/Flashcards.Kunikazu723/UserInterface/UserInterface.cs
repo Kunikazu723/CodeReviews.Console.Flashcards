@@ -24,7 +24,7 @@ namespace Flashcards.Kunikazu723.UserInterface
             while (true)
             {
                 Console.Clear();
-                var banner = new FigletText("Flashcards")
+                DisplayBanner("Flashcards");
                     .Color(Color.Aqua);
                 AnsiConsole.Write(banner);
 
@@ -48,6 +48,16 @@ namespace Flashcards.Kunikazu723.UserInterface
                 AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
                 Console.ReadKey();
             }
+
+            }
+        }
+
+        private void DisplayBanner(string text)
+        {
+            Console.Clear();
+            var banner = new FigletText(text)
+                .Color(Color.Aqua);
+            AnsiConsole.Write(banner);
         }
 
         private void ManageFlashcards()
