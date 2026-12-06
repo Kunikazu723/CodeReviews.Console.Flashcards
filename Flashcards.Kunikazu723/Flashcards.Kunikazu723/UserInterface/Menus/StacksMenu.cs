@@ -45,7 +45,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 {
                     Name = stackName,
                 });
-                AnsiConsole.MarkupLine("[bold green]Stack Inserted Successfully![/]");
+                AnsiConsole.MarkupLine($"[bold green]Stack [bold blue]{stackName}[/] Inserted Successfully![/]");
             }
             catch (SqlException sqlEx) when (sqlEx.Number is 2627 or 2601)
             {
