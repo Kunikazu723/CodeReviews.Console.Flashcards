@@ -25,34 +25,32 @@ namespace Flashcards.Kunikazu723.UserInterface
             {
                 Console.Clear();
                 DisplayBanner("Flashcards");
-                    .Color(Color.Aqua);
-                AnsiConsole.Write(banner);
 
                 AnsiConsole.MarkupLine("[bold green]Welcome to Flashcards!![/]");
                 var mainMenuOption = _mainMenu.GetUserOption();
                 try
                 {
-                switch (mainMenuOption)
-                {
-                    case Enums.MainMenuOptions.StudySession:
-                        StudyArea();
-                        break;
-                    case Enums.MainMenuOptions.ManageStacks:
-                        ManageStacks();
-                        break;
-                    case Enums.MainMenuOptions.ManageFlashcards:
-                        ManageFlashcards();
-                        break;
-                    case Enums.MainMenuOptions.Exit:
-                        return;
-                }
+                    switch (mainMenuOption)
+                    {
+                        case Enums.MainMenuOptions.StudySession:
+                            StudyArea();
+                            break;
+                        case Enums.MainMenuOptions.ManageStacks:
+                            ManageStacks();
+                            break;
+                        case Enums.MainMenuOptions.ManageFlashcards:
+                            ManageFlashcards();
+                            break;
+                        case Enums.MainMenuOptions.Exit:
+                            return;
+                    }
                 }
                 catch (NotImplementedException)
                 {
                     AnsiConsole.MarkupLine("[bold yellow]Feature not yet implemented[/]");
-                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
-                Console.ReadKey();
-            }
+                    AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+                    Console.ReadKey();
+                }
 
             }
         }
@@ -82,31 +80,31 @@ namespace Flashcards.Kunikazu723.UserInterface
                 Console.Clear();
                 DisplayBanner("Manage Stacks");
 
-            var stacksMenuOption = _stacksMenu.GetUserOption();
-            switch (stacksMenuOption)
-            {
-                case Enums.CrudOptions.Insert:
-                    _stacksMenu.InsertNewStack();
-                    break;
-                case Enums.CrudOptions.GetAll:
-                    _stacksMenu.DisplayAllStacks();
-                    break;
-                case Enums.CrudOptions.Update:
-                    _stacksMenu.UpdateStack();
-                    break;
-                case Enums.CrudOptions.Delete:
+                var stacksMenuOption = _stacksMenu.GetUserOption();
+                switch (stacksMenuOption)
+                {
+                    case Enums.CrudOptions.Insert:
+                        _stacksMenu.InsertNewStack();
+                        break;
+                    case Enums.CrudOptions.GetAll:
+                        _stacksMenu.DisplayAllStacks();
+                        break;
+                    case Enums.CrudOptions.Update:
+                        _stacksMenu.UpdateStack();
+                        break;
+                    case Enums.CrudOptions.Delete:
                         _stacksMenu.DeleteStackByName();
-                    break;
+                        break;
                     case Enums.CrudOptions.Cancel:
                         return;
-                default:
-                    AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
-                    break;
-            }
+                    default:
+                        AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
+                        break;
+                }
                 AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
                 Console.ReadKey();
             }
-            
+
         }
     }
 }
