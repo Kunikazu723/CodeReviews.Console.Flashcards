@@ -41,7 +41,7 @@ namespace Flashcards.Kunikazu723.DAOs
             throw new NotImplementedException();
         }
 
-        internal void DeleteItem(Stack stackToBeDeleted)
+        internal void DeleteItemByName(Stack stackToBeDeleted)
         {
             var sql = "DELETE FROM Stacks WHERE Name = @Name";
             using var connection = new SqlConnection(_connectionString);
