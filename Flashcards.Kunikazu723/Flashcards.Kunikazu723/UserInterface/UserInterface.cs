@@ -30,6 +30,8 @@ namespace Flashcards.Kunikazu723.UserInterface
 
                 AnsiConsole.MarkupLine("[bold green]Welcome to Flashcards!![/]");
                 var mainMenuOption = _mainMenu.GetUserOption();
+                try
+                {
                 switch (mainMenuOption)
                 {
                     case Enums.MainMenuOptions.StudySession:
@@ -44,7 +46,10 @@ namespace Flashcards.Kunikazu723.UserInterface
                     case Enums.MainMenuOptions.Exit:
                         return;
                 }
-
+                }
+                catch (NotImplementedException)
+                {
+                    AnsiConsole.MarkupLine("[bold yellow]Feature not yet implemented[/]");
                 AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
                 Console.ReadKey();
             }
