@@ -1,0 +1,86 @@
+﻿using Flashcards.Kunikazu723.UserInterface.Menus;
+using Spectre.Console;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Flashcards.Kunikazu723.UserInterface
+{
+    internal class UserInterface
+    {
+        private readonly MainMenu _mainMenu;
+        private readonly StacksMenu _stacksMenu;
+        private readonly FlashcardsMenu _flashcardsMenu;
+        private readonly StudyMenu _studyMenu;
+        public UserInterface(MainMenu mainMenu, StacksMenu stacksMenu, FlashcardsMenu flashcardsMenu, StudyMenu studyMenu)
+        {
+            _mainMenu = mainMenu;
+            _stacksMenu = stacksMenu;
+            _flashcardsMenu = flashcardsMenu;
+            _studyMenu = studyMenu;
+        }
+        internal void MainMenu()
+        {
+            while (true)
+            {
+                Console.Clear();
+                var banner = new FigletText("Flashcards")
+                    .Color(Color.Aqua);
+                AnsiConsole.Write(banner);
+
+                AnsiConsole.MarkupLine("[bold green]Welcome to Flashcards!![/]");
+                var mainMenuOption = _mainMenu.GetUserOption();
+                switch (mainMenuOption)
+                {
+                    case Enums.MainMenuOptions.StudySession:
+                        StudyArea();
+                        break;
+                    case Enums.MainMenuOptions.ManageStacks:
+                        ManageStacks();
+                        break;
+                    case Enums.MainMenuOptions.ManageFlashcards:
+                        ManageFlashcards();
+                        break;
+                    case Enums.MainMenuOptions.Exit:
+                        return;
+                }
+
+                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+                Console.ReadKey();
+            }
+        }
+
+        private void ManageFlashcards()
+        {
+            throw new NotImplementedException();
+        }
+
+        private void StudyArea()
+        {
+            throw new NotImplementedException();
+        }
+
+        private void ManageStacks()
+        {
+            var stacksMenuOption = _stacksMenu.GetUserOption();
+            switch (stacksMenuOption)
+            {
+                case Enums.CrudOptions.Insert:
+                    _stacksMenu.InsertNewStack();
+                    break;
+                case Enums.CrudOptions.GetAll:
+                    _stacksMenu.DisplayAllStacks();
+                    break;
+                case Enums.CrudOptions.Update:
+                    _stacksMenu.UpdateStack();
+                    break;
+                case Enums.CrudOptions.Delete:
+                    _stacksMenu.DeleteStack();
+                    break;
+                default:
+                    AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
+                    break;
+            }
+        }
+    }
+}
