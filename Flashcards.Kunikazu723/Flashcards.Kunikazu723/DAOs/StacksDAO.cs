@@ -22,6 +22,13 @@ namespace Flashcards.Kunikazu723.DAOs
             connection.Execute(sql, stack);
         }
 
+        internal Stack? GetItemByName(string stackName)
+        {
+            var sql = "SELECT * FROM Stacks WHERE Name = @Name";
+            using var connection = new SqlConnection(_connectionString);
+            return connection.QuerySingleOrDefault<Stack>(sql, new { Name = stackName });
+        }
+
         internal List<Stack> GetAllItems()
         {
             var sql = "SELECT * FROM Stacks";
