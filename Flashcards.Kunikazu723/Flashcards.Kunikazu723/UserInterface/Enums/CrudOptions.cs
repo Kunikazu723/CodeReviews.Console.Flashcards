@@ -9,7 +9,8 @@ namespace Flashcards.Kunikazu723.UserInterface.Enums
         Insert,
         GetAll,
         Update,
-        Delete
+        Delete,
+        Cancel
         
     }
 }

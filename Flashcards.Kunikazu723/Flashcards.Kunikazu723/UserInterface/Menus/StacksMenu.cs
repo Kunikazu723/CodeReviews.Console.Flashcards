@@ -23,6 +23,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             CrudOptions.GetAll => "Show All Stacks",
             CrudOptions.Update => "Update Stack",
             CrudOptions.Delete => "Delete Stack",
+            CrudOptions.Cancel => "Main Menu",
             _ => throw new NotImplementedException()
         };
 
