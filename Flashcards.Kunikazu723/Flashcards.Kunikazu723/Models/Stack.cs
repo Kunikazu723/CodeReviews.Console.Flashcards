@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.Models
 {
-    internal class Stack
+    public class Stack
     {
         public int Id { get; set; }
         public string Name  { get; set; } = string.Empty;
