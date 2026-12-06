@@ -51,10 +51,22 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             {
                 DisplayColoredMessage("ERROR: Name must be UNIQUE\n", Color.Red);
             }
-            catch (Exception ex)
+        }
+        internal void DisplayAllStacks()
             {
-                AnsiConsole.MarkupLine($"[bold red] ERROR:\n{ex.Message}[/]");
+            var stacks = _stacksDao
+                .GetAllItems()
+                .OrderByDescending(stack => stack.CreatedAt);
+
+            var table = new Table()
+                .Title("Available stacks")
+                .AddColumns("Name", "Created At");
+            foreach (Stack stack in stacks)
+            {
+                table.AddRow(stack.Name, stack.CreatedAt.ToString());
             }
+            AnsiConsole.Write(table);
+        }
             
             
         }
