@@ -38,7 +38,9 @@ namespace Flashcards.Kunikazu723.DAOs
 
         internal void UpdateItem(Stack newItem)
         {
-            throw new NotImplementedException();
+            var sql = "UPDATE Stacks SET Name = @Name WHERE Id = @Id";
+            using var connection = new SqlConnection(_connectionString);
+            connection.Execute(sql, newItem);
         }
 
         internal void DeleteItemByName(Stack stackToBeDeleted)

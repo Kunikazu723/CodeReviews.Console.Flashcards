@@ -100,7 +100,38 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
         }
         internal void UpdateStack()
         {
-            throw new NotImplementedException();
+            DisplayAllStacks();
+            var stackName = AnsiConsole.Ask<string>("Which stack do you wish to update?");
+            var stack = _stacksDao.GetItemByName(stackName);
+            if (stack is null)
+            {
+                DisplayColoredMessage($"{stackName} is not found", Color.Red);
+                return;
+            }
+
+
+            var newName = AnsiConsole.Ask<string>("Enter new Name");
+            while (_stacksDao.GetItemByName(newName) is not null)
+            {
+                newName = AnsiConsole.Ask<string>($"[red]{newName} is not available. Please enter an [bold blue]unique name[/][/]");
+            }
+
+            var table = new Table()
+                .Title("Update differences")
+                .AddColumns("Current Name", "New Name")
+                .AddRow(stack.Name, newName);
+
+            AnsiConsole.Write(table);
+
+            bool confirmUpdate = AnsiConsole.Confirm("Apply changes?", false);
+            if (!confirmUpdate)
+            {
+                DisplayColoredMessage("Operation cancelled", Color.Red);
+                return;
+            }
+            stack.Name = newName;
+            _stacksDao.UpdateItem(stack);
+            DisplayColoredMessage("Stack Updated successfully", Color.Green);
         }
 
         internal void DisplayColoredMessage(string message, Color color)
