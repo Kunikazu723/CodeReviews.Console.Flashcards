@@ -77,6 +77,11 @@ namespace Flashcards.Kunikazu723.UserInterface
 
         private void ManageStacks()
         {
+            while (true)
+            {
+                Console.Clear();
+                DisplayBanner("Manage Stacks");
+
             var stacksMenuOption = _stacksMenu.GetUserOption();
             switch (stacksMenuOption)
             {
@@ -90,12 +95,18 @@ namespace Flashcards.Kunikazu723.UserInterface
                     _stacksMenu.UpdateStack();
                     break;
                 case Enums.CrudOptions.Delete:
-                    _stacksMenu.DeleteStack();
+                        _stacksMenu.DeleteStackByName();
                     break;
+                    case Enums.CrudOptions.Cancel:
+                        return;
                 default:
                     AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
                     break;
             }
+                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+                Console.ReadKey();
+            }
+            
         }
     }
 }
