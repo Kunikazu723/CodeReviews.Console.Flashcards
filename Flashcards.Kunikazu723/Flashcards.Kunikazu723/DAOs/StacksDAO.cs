@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.Models;
 using Microsoft.Data.SqlClient;
 using System;
@@ -7,7 +8,7 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.DAOs
 {
-    internal class StacksDAO
+    public class StacksDAO : IDatabaseReader<Stack>
     {
         private readonly string _connectionString;
         public StacksDAO(string connectionString)
@@ -22,14 +23,14 @@ namespace Flashcards.Kunikazu723.DAOs
             return connection.ExecuteScalar<int>(sql, stack);
         }
 
-        internal Stack? GetItemByName(string stackName)
+        public Stack? GetItemByName(string stackName)
         {
             var sql = "SELECT * FROM Stacks WHERE Name = @Name";
             using var connection = new SqlConnection(_connectionString);
             return connection.QuerySingleOrDefault<Stack>(sql, new { Name = stackName });
         }
 
-        internal List<Stack> GetAllItems()
+        public List<Stack> GetAllItems()
         {
             var sql = "SELECT * FROM Stacks";
             using var connection = new SqlConnection(_connectionString);
