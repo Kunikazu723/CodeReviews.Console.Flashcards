@@ -1,5 +1,6 @@
 ﻿using Flashcards.Kunikazu723.DAOs;
 using Flashcards.Kunikazu723.DAOs.Interfaces;
+using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Flashcards.Kunikazu723.UserInterface.Enums;
 using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
@@ -80,7 +81,20 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
         public override void ItemViewing()
         {
-            throw new NotImplementedException();
+            List<FlashcardDto> flashcardsDtos = _flashcardsDao.GetAllItems()
+                .OrderBy(flashcardDto => flashcardDto.StackName)
+                .ToList();
+
+            var table = new Table()
+                .Title("Flashcards")
+                .AddColumns("Id", "Front", "Back", "Stack")
+                .ShowRowSeparators();
+            for ( int i = 0; i < flashcardsDtos.Count(); i++)
+            {
+                flashcardsDtos[i].PresentationId = i + 1;
+                table.AddRow(flashcardsDtos[i].PresentationId.ToString(), flashcardsDtos[i].Front, flashcardsDtos[i].Back, flashcardsDtos[i].StackName);
+            }
+            AnsiConsole.Write(table);
         }
 
         public override string GetLabel(CrudOptions option) => option switch
