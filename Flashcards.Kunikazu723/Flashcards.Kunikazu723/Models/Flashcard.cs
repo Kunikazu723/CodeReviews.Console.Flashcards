@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.Models
 {
-    internal class Flashcard
+    public class Flashcard
     {
         public int Id { get; set; }
         public int StackId { get; set; }
