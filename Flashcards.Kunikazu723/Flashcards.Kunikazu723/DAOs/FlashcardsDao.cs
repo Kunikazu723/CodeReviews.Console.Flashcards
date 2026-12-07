@@ -22,7 +22,7 @@ namespace Flashcards.Kunikazu723.DAOs
 
         public List<FlashcardDto> GetAllItems()
         {
-            var sql = "SELECT f.Id, f.Front, f.Back, s.Name AS StackName FROM Flashcards AS f JOIN Stacks AS s ON f.StackId = s.Id;";
+            var sql = "SELECT f.Id, f.Front, f.Back, s.Name AS StackName, s.Id AS StackId FROM Flashcards AS f JOIN Stacks AS s ON f.StackId = s.Id;";
             using var connection = new SqlConnection(_connectionString);
             return connection.Query<FlashcardDto>(sql).ToList();
         }
