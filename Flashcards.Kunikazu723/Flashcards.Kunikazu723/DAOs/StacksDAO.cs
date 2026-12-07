@@ -23,13 +23,6 @@ namespace Flashcards.Kunikazu723.DAOs
             return connection.ExecuteScalar<int>(sql, stack);
         }
 
-        public Stack? GetItemByName(string stackName)
-        {
-            var sql = "SELECT * FROM Stacks WHERE Name = @Name";
-            using var connection = new SqlConnection(_connectionString);
-            return connection.QuerySingleOrDefault<Stack>(sql, new { Name = stackName });
-        }
-
         public List<Stack> GetAllItems()
         {
             var sql = "SELECT * FROM Stacks";

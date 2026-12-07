@@ -121,9 +121,9 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             }
 
             var newName = AnsiConsole.Ask<string>("Enter new Name");
-            while (_stacksDao.GetItemByName(newName) is not null)
+            while (stacks.FirstOrDefault(stack => stack.Name == newName) is not null)
             {
-                newName = AnsiConsole.Ask<string>($"[red]{newName} is not available. Please enter an [bold blue]unique name[/][/]");
+                newName = AnsiConsole.Ask<string>($"[red]{newName} is taken. Please enter an [bold blue]unique name[/][/]");
             }
 
             var table = new Table()
