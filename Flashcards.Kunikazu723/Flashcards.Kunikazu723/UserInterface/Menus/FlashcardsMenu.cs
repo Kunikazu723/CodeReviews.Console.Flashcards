@@ -85,14 +85,24 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             return flashcardsDtos;
         }
 
-        public override void ItemDeletion()
+        private FlashcardDto? GetUserFlashcardDtoById()
         {
             List<FlashcardDto> flashcardDtos = ItemViewing();
             var selectedId = AnsiConsole.Ask<int>("Enter the Id from the flashcard you wish to [bold red]delete[/]");
-            FlashcardDto? selectedFlashcardDto = flashcardDtos.FirstOrDefault(flashcardDto => flashcardDto.PresentationId == selectedId);
-            if (selectedFlashcardDto is null)
+            
+            FlashcardDto? selectedDto = flashcardDtos.FirstOrDefault(flashcardDto => flashcardDto.PresentationId == selectedId);
+            if (selectedDto is null)
             {
                 AnsiConsole.MarkupLine($"[bold red]Flashcard with ID {selectedId} not found[/]");
+            }
+            return selectedDto;
+        }
+
+        public override void ItemDeletion()
+        {
+            FlashcardDto? selectedFlashcardDto = GetUserFlashcardDtoById();
+            if (selectedFlashcardDto is null)
+            {
                 return;
             }
 
@@ -121,7 +131,13 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
         public override void ItemUpdating()
         {
-            throw new NotImplementedException();
+            FlashcardDto? flashcardDto = GetUserFlashcardDtoById();
+            if (flashcardDto is null)
+            {
+                return;
+            }
+
+
         }
 
         private Table GenerateFlashCardDtoTable()
