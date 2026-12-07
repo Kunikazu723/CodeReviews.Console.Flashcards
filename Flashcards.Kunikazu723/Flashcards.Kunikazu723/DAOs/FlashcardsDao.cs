@@ -1,11 +1,12 @@
 ﻿using Dapper;
+using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Microsoft.Data.SqlClient;
 
 namespace Flashcards.Kunikazu723.DAOs
 {
-    public class FlashcardsDao
+    public class FlashcardsDao : IFlashcardReader
     {
         private readonly string _connectionString;
         public FlashcardsDao(string connectionString)
@@ -34,11 +35,18 @@ namespace Flashcards.Kunikazu723.DAOs
             return connection.Execute(sql, flashcardDto);
         }
 
-        public int UpdateItem(Flashcard flashcardDto)
+        public int UpdateItem(Flashcard flashcard)
         {
             var sql = "UPDATE Flashcards SET Front = @Front, Back = @Back, StackId = @StackId WHERE Id = @Id";
             using var connection = new SqlConnection(_connectionString);
-            return connection.Execute(sql, flashcardDto);
+            return connection.Execute(sql, flashcard);
+        }
+
+        public List<Flashcard> GetFlashcardsByStackId(int stackId)
+        {
+            var sql = "SELECT * FROM Flashcards WHERE StackId = @stackId";
+            using var connection = new SqlConnection(_connectionString);
+            return connection.Query<Flashcard>(sql, new {StackId = stackId}).ToList();
         }
     }
 }

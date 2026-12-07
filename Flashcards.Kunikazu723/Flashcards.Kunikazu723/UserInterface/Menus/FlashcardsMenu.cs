@@ -36,12 +36,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             
             string chosenStackName = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
-                    .Title("Which Stack will it belongs to?")
+                    .Title("Which Stack will it belong to?")
                     .AddChoices(
                         availableStacks.Select(stack => stack.Name)));
 
             return availableStacks.FirstOrDefault(stack => stack.Name == chosenStackName);
-
         }
 
         public override void ItemInsertion()

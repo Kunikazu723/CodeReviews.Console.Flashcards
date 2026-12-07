@@ -13,13 +13,13 @@ string connectionString = config.GetConnectionString("DefaultConnection")
 
 var stacksDao = new StacksDAO(connectionString);
 var flashcardsDao = new FlashcardsDao(connectionString);
+var studySessionsDao = new StudySessionsDao(connectionString);
 
 var mainMenu = new MainMenu();
 
 var stacksMenu = new StacksMenu(stacksDao);
 var flashcardsMenu = new FlashcardsMenu(flashcardsDao, stacksDao);
-
-var studyMenu = new StudyMenu();
+var studyMenu = new StudyMenu(studySessionsDao, stacksDao, flashcardsDao);
 
 var userInteface = new UserInterface(mainMenu, stacksMenu, flashcardsMenu, studyMenu);
 userInteface.MainMenu();

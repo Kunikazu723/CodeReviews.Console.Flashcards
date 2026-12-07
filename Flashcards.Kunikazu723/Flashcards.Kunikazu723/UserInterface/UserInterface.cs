@@ -93,7 +93,28 @@ namespace Flashcards.Kunikazu723.UserInterface
         }
         private void StudyArea()
         {
-            throw new NotImplementedException();
+            while (true)
+            {
+                Console.Clear();
+                DisplayBanner("Study Area");
+                var option = _studyMenu.GetUserOption();
+                switch (option)
+                {
+                    case Enums.StudyAreaOptions.StudyStacks:
+                        _studyMenu.StudyStacks();
+                        break;
+                    case Enums.StudyAreaOptions.SeeStudyHistory:
+                        _studyMenu.DisplayHistory();
+                        break;
+                    case Enums.StudyAreaOptions.Exit:
+                        return;
+                    default:
+                        throw new NotImplementedException();
+                }
+
+                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+                Console.ReadKey();
+            }
         }
 
         private void DisplayBanner(string text)
