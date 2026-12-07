@@ -30,5 +30,12 @@ namespace Flashcards.Kunikazu723.DAOs
             using var connection = new SqlConnection(_connectionString);
             return connection.Query<FlashcardDto>(sql).ToList();
         }
+
+        public int DeleteItem(FlashcardDto flashcardDto)
+        {
+            var sql = "DELETE FROM Flashcards WHERE Id = @Id";
+            using var connection = new SqlConnection(_connectionString);
+            return connection.Execute(sql, flashcardDto);
+        }
     }
 }
