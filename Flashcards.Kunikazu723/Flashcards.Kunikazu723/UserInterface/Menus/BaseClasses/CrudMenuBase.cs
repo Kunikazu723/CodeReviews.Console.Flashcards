@@ -6,13 +6,13 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.UserInterface.Menus.Interfaces
 {
-    public abstract class CrudMenuBase
+    public abstract class CrudMenuBase<T> where T: class
     {
         public abstract string BannerText { get; }
         public abstract void ItemInsertion();
         public abstract void ItemDeletion();
         public abstract void ItemUpdating();
-        public abstract void ItemViewing();
+        public abstract List<T>? ItemViewing();
         public CrudOptions GetUserOption()
         {
             return AnsiConsole.Prompt(
