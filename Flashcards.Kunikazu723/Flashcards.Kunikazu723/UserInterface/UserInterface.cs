@@ -59,7 +59,7 @@ namespace Flashcards.Kunikazu723.UserInterface
 
 
 
-        private void CrudMenu(CrudMenuBase subMenu)
+        private void CrudMenu<T>(CrudMenuBase<T> subMenu) where T : class
         {
             while (true)
             {

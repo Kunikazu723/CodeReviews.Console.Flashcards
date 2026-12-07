@@ -9,7 +9,7 @@ using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
 
 namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
-    public class StacksMenu : CrudMenuBase
+    public class StacksMenu : CrudMenuBase<Stack>
     {
         public override string BannerText { get; } = "Manage Stacks";
         private readonly StacksDAO _stacksDao;
@@ -46,7 +46,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 DisplayColoredMessage("ERROR: Name must be UNIQUE\n", Color.Red);
             }
         }
-        public override void ItemViewing()
+        public override List<Stack>? ItemViewing()
         {
             var stacks = _stacksDao
                 .GetAllItems()
@@ -54,7 +54,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             if (stacks.Count() == 0)
             {
                 DisplayColoredMessage("No stacks available", Color.Yellow);
-                return;
+                return null;
             }
 
             var table = new Table()
@@ -65,16 +65,19 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 table.AddRow(stack.Name, stack.CreatedAt.ToString());
             }
             AnsiConsole.Write(table);
+            return stacks.ToList();
         }
 
         public override void ItemDeletion()
         {
-            ItemViewing();
-
-            Console.WriteLine();
-
+            List<Stack>? stacks = ItemViewing();
+            if (stacks is null)
+            {
+                return;
+            }
             var stackName = AnsiConsole.Ask<string>("[yellow]Enter the stack [blue]Name[/] you wish to [bold red]delete[/][/]");
-            var stackToBeDeleted = _stacksDao.GetItemByName(stackName);
+            Stack? stackToBeDeleted = stacks.FirstOrDefault(stack => stack.Name == stackName);
+
             if (stackToBeDeleted is null)
             {
                 DisplayColoredMessage($"Stack by the name {stackName} not found", Color.Red);
@@ -102,15 +105,20 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
         }
         public override void ItemUpdating()
         {
-            ItemViewing();
+            List<Stack>? stacks = ItemViewing();
+            if (stacks is null)
+            {
+                return;
+            }
+
             var stackName = AnsiConsole.Ask<string>("Which stack do you wish to update?");
-            var stack = _stacksDao.GetItemByName(stackName);
+            var stack = stacks.FirstOrDefault(stack => stack.Name == stackName);
+
             if (stack is null)
             {
                 DisplayColoredMessage($"{stackName} is not found", Color.Red);
                 return;
             }
-
 
             var newName = AnsiConsole.Ask<string>("Enter new Name");
             while (_stacksDao.GetItemByName(newName) is not null)

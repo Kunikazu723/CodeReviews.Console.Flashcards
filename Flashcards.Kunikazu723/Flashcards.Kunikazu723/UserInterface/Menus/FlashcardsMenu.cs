@@ -12,7 +12,7 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
-    public class FlashcardsMenu : CrudMenuBase
+    public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
     {
         private readonly FlashcardsDao _flashcardsDao;
         private readonly IDatabaseReader<Stack> _stacksReader;
@@ -69,9 +69,54 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             }
         }
 
+        public override List<FlashcardDto> ItemViewing()
+        {
+            List<FlashcardDto> flashcardsDtos = _flashcardsDao.GetAllItems()
+                .OrderBy(flashcardDto => flashcardDto.StackName)
+                .ToList();
+
+            var table = GenerateFlashCardDtoTable();
+            for (int i = 0; i < flashcardsDtos.Count(); i++)
+            {
+                flashcardsDtos[i].PresentationId = i + 1;
+                table.AddRow(flashcardsDtos[i].PresentationId.ToString(), flashcardsDtos[i].Front, flashcardsDtos[i].Back, flashcardsDtos[i].StackName);
+            }
+            AnsiConsole.Write(table);
+            return flashcardsDtos;
+        }
+
         public override void ItemDeletion()
         {
-            throw new NotImplementedException();
+            List<FlashcardDto> flashcardDtos = ItemViewing();
+            var selectedId = AnsiConsole.Ask<int>("Enter the Id from the flashcard you wish to [bold red]delete[/]");
+            FlashcardDto? selectedFlashcardDto = flashcardDtos.FirstOrDefault(flashcardDto => flashcardDto.PresentationId == selectedId);
+            if (selectedFlashcardDto is null)
+            {
+                AnsiConsole.MarkupLine($"[bold red]Flashcard with ID {selectedId} not found[/]");
+                return;
+            }
+
+            var table = GenerateFlashCardDtoTable()
+                .Title("Flashcard To Be Deleted")
+                .AddRow(selectedFlashcardDto.PresentationId.ToString(), selectedFlashcardDto.Front, selectedFlashcardDto.Back, selectedFlashcardDto.StackName);
+            AnsiConsole.Write(table);
+
+            bool confirmDeletion = AnsiConsole.Confirm("Do you wish to delete permanently this flashcard?", false);
+            if (!confirmDeletion)
+            {
+                AnsiConsole.MarkupLine("[red]Action cancelled, nothing was deleted[/]");
+                return;
+            }
+
+            int rowsAffected = _flashcardsDao.DeleteItem(selectedFlashcardDto);
+            if (rowsAffected > 0)
+            {
+                AnsiConsole.MarkupLine("[green]Flashcard successfully deleted[/]");
+            }
+            else
+            {
+                AnsiConsole.MarkupLine("[red]Something went wrong, no changes were made[/]");
+            }
         }
 
         public override void ItemUpdating()
@@ -79,22 +124,13 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             throw new NotImplementedException();
         }
 
-        public override void ItemViewing()
+        private Table GenerateFlashCardDtoTable()
         {
-            List<FlashcardDto> flashcardsDtos = _flashcardsDao.GetAllItems()
-                .OrderBy(flashcardDto => flashcardDto.StackName)
-                .ToList();
-
             var table = new Table()
                 .Title("Flashcards")
                 .AddColumns("Id", "Front", "Back", "Stack")
                 .ShowRowSeparators();
-            for ( int i = 0; i < flashcardsDtos.Count(); i++)
-            {
-                flashcardsDtos[i].PresentationId = i + 1;
-                table.AddRow(flashcardsDtos[i].PresentationId.ToString(), flashcardsDtos[i].Front, flashcardsDtos[i].Back, flashcardsDtos[i].StackName);
-            }
-            AnsiConsole.Write(table);
+            return table;
         }
 
         public override string GetLabel(CrudOptions option) => option switch
