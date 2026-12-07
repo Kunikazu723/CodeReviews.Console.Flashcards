@@ -91,6 +91,10 @@ namespace Flashcards.Kunikazu723.UserInterface
                 Console.ReadKey();
             }
         }
+        private void StudyArea()
+        {
+            throw new NotImplementedException();
+        }
 
         private void DisplayBanner(string text)
         {
@@ -100,75 +104,5 @@ namespace Flashcards.Kunikazu723.UserInterface
             AnsiConsole.Write(banner);
         }
 
-        private void ManageFlashcards()
-        {
-            while (true)
-            {
-                Console.Clear();
-                DisplayBanner("Manage Flashcards");
-
-                var stacksMenuOption = _stacksMenu.GetUserOption();
-                switch (stacksMenuOption)
-                {
-                    case Enums.CrudOptions.Insert:
-                        _stacksMenu.ItemInsertion();
-                        break;
-                    case Enums.CrudOptions.GetAll:
-                        _stacksMenu.ItemViewing();
-                        break;
-                    case Enums.CrudOptions.Update:
-                        _stacksMenu.ItemUpdating();
-                        break;
-                    case Enums.CrudOptions.Delete:
-                        _stacksMenu.ItemDeletion();
-                        break;
-                    case Enums.CrudOptions.Cancel:
-                        return;
-                    default:
-                        AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
-                        break;
-                }
-                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
-                Console.ReadKey();
-            }
-        }
-
-        private void StudyArea()
-        {
-            throw new NotImplementedException();
-        }
-
-        private void ManageStacks()
-        {
-            while (true)
-            {
-                Console.Clear();
-                DisplayBanner("Manage Stacks");
-
-                var stacksMenuOption = _stacksMenu.GetUserOption();
-                switch (stacksMenuOption)
-                {
-                    case Enums.CrudOptions.Insert:
-                        _stacksMenu.ItemInsertion();
-                        break;
-                    case Enums.CrudOptions.GetAll:
-                        _stacksMenu.ItemViewing();
-                        break;
-                    case Enums.CrudOptions.Update:
-                        _stacksMenu.ItemUpdating();
-                        break;
-                    case Enums.CrudOptions.Delete:
-                        _stacksMenu.ItemDeletion();
-                        break;
-                    case Enums.CrudOptions.Cancel:
-                        return;
-                    default:
-                        AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
-                        break;
-                }
-                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
-                Console.ReadKey();
-            }
-        }
     }
 }
