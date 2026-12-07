@@ -33,5 +33,12 @@ namespace Flashcards.Kunikazu723.DAOs
             using var connection = new SqlConnection(_connectionString);
             return connection.Execute(sql, flashcardDto);
         }
+
+        public int UpdateItem(Flashcard flashcardDto)
+        {
+            var sql = "UPDATE Flashcards SET Front = @Front, Back = @Back, StackId = @StackId WHERE Id = @Id";
+            using var connection = new SqlConnection(_connectionString);
+            return connection.Execute(sql, flashcardDto);
+        }
     }
 }
