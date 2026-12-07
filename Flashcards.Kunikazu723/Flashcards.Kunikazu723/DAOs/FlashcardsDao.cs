@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using Flashcards.Kunikazu723.DAOs.Interfaces;
+using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Microsoft.Data.SqlClient;
 using System;
@@ -16,11 +17,18 @@ namespace Flashcards.Kunikazu723.DAOs
             _connectionString = connectionString;
         }
 
-        internal int InsertItem(Flashcard flashcard)
+        public int InsertItem(Flashcard flashcard)
         {
             var sql = "INSERT INTO Flashcards (StackId, Front, Back) OUTPUT INSERTED.Id VALUES (@StackId, @Front, @Back)";
             using var connection = new SqlConnection(_connectionString);
             return connection.ExecuteScalar<int>(sql, flashcard);
+        }
+
+        public List<FlashcardDto> GetAllItems()
+        {
+            var sql = "SELECT f.Id, f.Front, f.Back, s.Name AS StackName FROM Flashcards AS f JOIN Stacks AS s ON f.StackId = s.Id;";
+            using var connection = new SqlConnection(_connectionString);
+            return connection.Query<FlashcardDto>(sql).ToList();
         }
     }
 }
