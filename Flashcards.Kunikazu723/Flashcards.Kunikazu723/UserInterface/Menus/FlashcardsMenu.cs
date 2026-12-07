@@ -25,9 +25,14 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             _stacksReader = stacksReader;
         }
 
-        private Stack? GetTargetStack()
+        private Stack? PromptForStack()
         {
             List<Stack> availableStacks = _stacksReader.GetAllItems();
+            if (availableStacks.Count == 0) 
+            {
+                AnsiConsole.MarkupLine("[bold red]No stacks available, please create one before adding flashcards[/]");
+                return null;
+            }
             
             string chosenStackName = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
@@ -41,10 +46,9 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
         public override void ItemInsertion()
         {
-            Stack? targetStack = GetTargetStack();
+            Stack? targetStack = PromptForStack();
             if (targetStack is null) 
             {
-                AnsiConsole.MarkupLine("[bold red]No stacks available, please create one before adding flashcards[/]");
                 return;
             }
 
@@ -88,7 +92,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
         private FlashcardDto? GetUserFlashcardDtoById()
         {
             List<FlashcardDto> flashcardDtos = ItemViewing();
-            var selectedId = AnsiConsole.Ask<int>("Enter the Id from the flashcard you wish to [bold red]delete[/]");
+            var selectedId = AnsiConsole.Ask<int>("Enter the Id from the flashcard to select it");
             
             FlashcardDto? selectedDto = flashcardDtos.FirstOrDefault(flashcardDto => flashcardDto.PresentationId == selectedId);
             if (selectedDto is null)
@@ -131,13 +135,42 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
         public override void ItemUpdating()
         {
-            FlashcardDto? flashcardDto = GetUserFlashcardDtoById();
-            if (flashcardDto is null)
+            FlashcardDto? currentFlashcardDto = GetUserFlashcardDtoById();
+            if (currentFlashcardDto is null)
             {
                 return;
             }
+            var newFlashcard = new Flashcard
+            {
+                Id = currentFlashcardDto.Id
+            };
+            AnsiConsole.MarkupLine("[bold yellow]TIP: Just press Enter without typing anything to keep it as it is[/]");
+            newFlashcard.Front = AnsiConsole.Ask<string>("Enter new Front for flashcard.", currentFlashcardDto.Front);
+            newFlashcard.Back = AnsiConsole.Ask<string>("Enter new Front for flashcard.", currentFlashcardDto.Back);
+            bool changeStack = AnsiConsole.Confirm("Put this flashcard in another Stack?", false);
+            if (changeStack)
+            {
+                Stack? targetStack = PromptForStack();
+                if (targetStack is null)
+                {
+                    throw new InvalidOperationException("No stacks found. Cannot edit a flashcard since every flashcard must belong to a stack. The flashcard should not even exist");
+                }
+                newFlashcard.StackId = targetStack.Id;
+            }
+            else
+            {
+                newFlashcard.StackId = currentFlashcardDto.StackId;
+            }
 
-
+            int affectedRows = _flashcardsDao.UpdateItem(newFlashcard);
+            if (affectedRows > 0)
+            {
+                AnsiConsole.MarkupLine("[green]Flashcard updated successfully![/]");
+            }
+            else
+            {
+                AnsiConsole.MarkupLine("[red]Something went wrong, no changes were made");
+            }
         }
 
         private Table GenerateFlashCardDtoTable()
