@@ -19,7 +19,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             _stacksDao = stacksDao;
         }
 
-        public override string GetLabel(CrudOptions option) => option switch
+        protected override string GetLabel(CrudOptions option) => option switch
         {
             CrudOptions.Insert => "Create new Stack",
             CrudOptions.GetAll => "Show All Stacks",

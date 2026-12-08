@@ -8,7 +8,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus.BaseClasses
 {
     public abstract class BaseMenu<TEnum> where TEnum : struct, Enum
     {
-        public abstract string GetLabel(TEnum option);
+        protected abstract string GetLabel(TEnum option);
         
         public TEnum GetUserOption()
         {

@@ -24,7 +24,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             _stackSelector = stackSelector;
         }
 
-        public override string GetLabel(StudyAreaOptions option) => option switch
+        protected override string GetLabel(StudyAreaOptions option) => option switch
         {
             StudyAreaOptions.StudyStacks => "Study Stacks",
             StudyAreaOptions.SeeStudyHistory => "See previous study results",

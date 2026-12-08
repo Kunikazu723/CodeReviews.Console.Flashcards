@@ -157,7 +157,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             return table;
         }
 
-        public override string GetLabel(CrudOptions option) => option switch
+        protected override string GetLabel(CrudOptions option) => option switch
         {
             CrudOptions.Insert => "Insert New Flashcard",
             CrudOptions.GetAll => "View All Flashcards",
