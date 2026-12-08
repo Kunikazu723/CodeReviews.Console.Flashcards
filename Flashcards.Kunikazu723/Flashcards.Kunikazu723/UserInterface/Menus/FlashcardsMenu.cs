@@ -35,8 +35,8 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 return;
             }
 
-            var front = AnsiConsole.Ask<string>("Flashcard's Front");
-            var back = AnsiConsole.Ask<string>("Flashcard's Back");
+            var front = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Flashcard's Front[/]");
+            var back = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Flashcard's Back[/]");
 
             var flashcard = new Flashcard()
             {
@@ -46,6 +46,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             };
 
             _flashcardsDao.InsertItem(flashcard);
+            DisplayMessage("Flashcard created Successfully", SucessStyle);
         }
 
         public override List<FlashcardDto> ItemViewing()
@@ -67,12 +68,12 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
         private FlashcardDto? GetUserFlashcardDtoById()
         {
             List<FlashcardDto> flashcardDtos = ItemViewing();
-            var selectedId = AnsiConsole.Ask<int>("Enter the Id from the flashcard to select it");
+            var selectedId = AnsiConsole.Ask<int>($"[{PromptStyle.ToMarkup()}]Enter the Id from the flashcard to select it[/]");
             
             FlashcardDto? selectedDto = flashcardDtos.FirstOrDefault(flashcardDto => flashcardDto.PresentationId == selectedId);
             if (selectedDto is null)
             {
-                AnsiConsole.MarkupLine($"[bold red]Flashcard with ID {selectedId} not found[/]");
+                DisplayMessage("Flashcard with ID {selectedId} not found", ErrorStyle);
             }
             return selectedDto;
         }
@@ -90,21 +91,23 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 .AddRow(selectedFlashcardDto.PresentationId.ToString(), selectedFlashcardDto.Front, selectedFlashcardDto.Back, selectedFlashcardDto.StackName);
             AnsiConsole.Write(table);
 
-            bool confirmDeletion = AnsiConsole.Confirm("Do you wish to delete permanently this flashcard?", false);
+            bool confirmDeletion = AnsiConsole.Confirm($"[{PromptStyle.ToMarkup()}]Do you wish to delete permanently this flashcard?[/]", false);
             if (!confirmDeletion)
             {
-                AnsiConsole.MarkupLine("[red]Action cancelled, nothing was deleted[/]");
+                DisplayMessage("Action cancelled, nothing was deleted", ErrorStyle);
                 return;
             }
 
             int rowsAffected = _flashcardsDao.DeleteItem(selectedFlashcardDto);
             if (rowsAffected > 0)
             {
-                AnsiConsole.MarkupLine("[green]Flashcard successfully deleted[/]");
+                DisplayMessage("Flashcard successfully deleted", SucessStyle);
+
+                AnsiConsole.MarkupLine("[green][/]");
             }
             else
             {
-                AnsiConsole.MarkupLine("[red]Something went wrong, no changes were made[/]");
+                DisplayMessage("Something went wrong, no changes were made", ErrorStyle);
             }
         }
 
@@ -119,10 +122,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             {
                 Id = currentFlashcardDto.Id
             };
-            AnsiConsole.MarkupLine("[bold yellow]TIP: Just press Enter without typing anything to keep it as it is[/]");
-            newFlashcard.Front = AnsiConsole.Ask<string>("Enter new Front for flashcard.", currentFlashcardDto.Front);
-            newFlashcard.Back = AnsiConsole.Ask<string>("Enter new Back for flashcard.", currentFlashcardDto.Back);
-            bool changeStack = AnsiConsole.Confirm("Put this flashcard in another Stack?", false);
+
+            AnsiConsole.MarkupLine($"[{HintStyle.ToMarkup()}]TIP: Just press Enter without typing anything to keep it as it is[/]");
+            newFlashcard.Front = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Enter new Front for flashcard.[/]", currentFlashcardDto.Front);
+            newFlashcard.Back = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Enter new Back for flashcard.[/]", currentFlashcardDto.Back);
+            bool changeStack = AnsiConsole.Confirm($"[{PromptStyle.ToMarkup()}]Put this flashcard in another Stack?[/]", false);
             if (changeStack)
             {
                 Stack? targetStack = _stackSelector.PromptForStack();
@@ -140,11 +144,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             int affectedRows = _flashcardsDao.UpdateItem(newFlashcard);
             if (affectedRows > 0)
             {
-                AnsiConsole.MarkupLine("[green]Flashcard updated successfully![/]");
+                DisplayMessage("Flashcard updated successfully!", SucessStyle);
             }
             else
             {
-                AnsiConsole.MarkupLine("[red]Something went wrong, no changes were made");
+                DisplayMessage("Something went wrong, no changes were made", ErrorStyle);
             }
         }
 

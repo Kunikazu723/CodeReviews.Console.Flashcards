@@ -43,7 +43,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             List<Flashcard> flashcards = _flashcardReader.GetFlashcardsByStackId(chosenStack.Id);
             if (flashcards.Count  == 0)
             {
-                AnsiConsole.MarkupLine($"[bold red]No flashcards available for stack {chosenStack.Name}[/]");
+                DisplayMessage("No flashcards available for stack {chosenStack.Name}", ErrorStyle);
                 return;
             }
             var shuffledFlashcards = flashcards.Shuffle().ToList();
@@ -57,14 +57,14 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                     .Header("Front");
                 AnsiConsole.Write(panel);
 
-                AnsiConsole.MarkupLine("[grey]Press Enter to reveal the answer[/]");
+                AnsiConsole.MarkupLine($"[{HintStyle.ToMarkup()}]Press Enter to reveal the answer[/]");
                 Console.ReadKey();
 
                 panel = new Panel(flashcard.Back)
                     .Header("Back");
                 AnsiConsole.Write(panel);
 
-                bool incrementScore = AnsiConsole.Confirm("Remembered correctly?");
+                bool incrementScore = AnsiConsole.Confirm($"[{PromptStyle.ToMarkup()}]Remembered correctly?[/]");
                 if (incrementScore) 
                     score++;
 
@@ -83,12 +83,12 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             AnsiConsole.MarkupLine($"[bold yellow]Final Score [/] -> [bold blue]{score}[/]");
             if (score == shuffledFlashcards.Count)
             {
-                AnsiConsole.MarkupLine($"[bold green]You aced it!! Good Job!!![/]");
+                DisplayMessage("You Aced it! Congratulations!", SucessStyle);
             }
 
             if (rowsAffected == 0)
             {
-                AnsiConsole.MarkupLine("[bold red]An error have occured, this session's results won't be saved. Sorry![/]");
+                DisplayMessage("An error have occured, this session's results won't be saved. Sorry!", ErrorStyle);
             }
         }
 
@@ -99,7 +99,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 .ToList();
             if (sessions.Count == 0)
             {
-                AnsiConsole.MarkupLine("[bold red]No sessions available[/]");
+                DisplayMessage("No sessions available", ErrorStyle);
                 return;
             }
 

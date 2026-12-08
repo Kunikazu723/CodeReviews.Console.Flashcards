@@ -31,7 +31,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
         public override void ItemInsertion()
         {
-            var stackName = AnsiConsole.Ask<string>("[bold yellow]Enter new stack name[/]");
+            var stackName = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Enter new stack name[/]");
             try
             {
                 _stacksDao.InsertItem(
@@ -39,11 +39,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 {
                     Name = stackName,
                 });
-                AnsiConsole.MarkupLine($"[bold green]Stack [bold blue]{stackName}[/] Inserted Successfully![/]");
+                DisplayMessage($"Stack {stackName} Inserted Successfully!", SucessStyle);
             }
             catch (SqlException sqlEx) when (sqlEx.Number is 2627 or 2601)
             {
-                DisplayColoredMessage("ERROR: Name must be UNIQUE\n", Color.Red);
+                DisplayMessage("Name must be UNIQUE", ErrorStyle);
             }
         }
         public override List<Stack>? ItemViewing()
@@ -53,7 +53,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 .OrderByDescending(stack => stack.CreatedAt);
             if (stacks.Count() == 0)
             {
-                DisplayColoredMessage("No stacks available", Color.Yellow);
+                DisplayMessage("No stacks available", ErrorStyle);
                 return null;
             }
 
@@ -75,12 +75,12 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             {
                 return;
             }
-            var stackName = AnsiConsole.Ask<string>("[yellow]Enter the stack [blue]Name[/] you wish to [bold red]delete[/][/]");
+            var stackName = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Enter the stack [blue]Name[/] you wish to delete[/]");
             Stack? stackToBeDeleted = stacks.FirstOrDefault(stack => stack.Name == stackName);
 
             if (stackToBeDeleted is null)
             {
-                DisplayColoredMessage($"Stack by the name {stackName} not found", Color.Red);
+                DisplayMessage($"Stack by the name {stackName} not found", ErrorStyle);
                 return;
             }
 
@@ -92,15 +92,15 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             bool confirmDeletion = AnsiConsole.Confirm("Delete this stack permanently?", false);
             if (!confirmDeletion)
             {
-                DisplayColoredMessage("Deletion cancelled", Color.Red);
+                DisplayMessage("Deletion cancelled", ErrorStyle);
                 return;
             }
 
             var rowsAffected = _stacksDao.DeleteItemByName(stackToBeDeleted);
             if (rowsAffected > 0)
-                DisplayColoredMessage($"Stack {stackName} permanently deleted", Color.Green);
+                DisplayMessage($"Stack {stackName} permanently deleted", SucessStyle);
             else
-                DisplayColoredMessage($"Something went wrong\nNo changes were made", Color.Red);
+                DisplayMessage($"Something went wrong\nNo changes were made", ErrorStyle);
 
         }
         public override void ItemUpdating()
@@ -111,19 +111,19 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 return;
             }
 
-            var stackName = AnsiConsole.Ask<string>("Which stack do you wish to update?");
+            var stackName = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Which stack do you wish to update?[/]");
             var stack = stacks.FirstOrDefault(stack => stack.Name == stackName);
 
             if (stack is null)
             {
-                DisplayColoredMessage($"{stackName} is not found", Color.Red);
+                DisplayMessage($"{stackName} is not found", ErrorStyle);
                 return;
             }
 
-            var newName = AnsiConsole.Ask<string>("Enter new Name");
+            var newName = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Enter new Name[/]");
             while (stacks.FirstOrDefault(stack => stack.Name == newName) is not null)
             {
-                newName = AnsiConsole.Ask<string>($"[red]{newName} is taken. Please enter an [bold blue]unique name[/][/]");
+                newName = AnsiConsole.Ask<string>($"[{ErrorStyle}]{newName} is taken. Please enter an [bold blue]unique name[/][/]");
             }
 
             var table = new Table()
@@ -133,20 +133,15 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
             AnsiConsole.Write(table);
 
-            bool confirmUpdate = AnsiConsole.Confirm("Apply changes?", false);
+            bool confirmUpdate = AnsiConsole.Confirm($"[{PromptStyle.ToMarkup()}]Apply changes?[/]", false);
             if (!confirmUpdate)
             {
-                DisplayColoredMessage("Operation cancelled", Color.Red);
+                DisplayMessage("Operation cancelled", ErrorStyle);
                 return;
             }
             stack.Name = newName;
             _stacksDao.UpdateItem(stack);
-            DisplayColoredMessage("Stack Updated successfully", Color.Green);
-        }
-
-        public void DisplayColoredMessage(string message, Color color)
-        {
-            AnsiConsole.Write(new Text(message + "\n", color));
+            DisplayMessage("Stack Updated successfully", SucessStyle);
         }
     }
 }
