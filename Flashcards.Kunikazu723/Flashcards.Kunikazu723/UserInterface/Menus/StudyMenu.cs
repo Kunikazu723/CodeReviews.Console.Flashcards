@@ -3,6 +3,7 @@ using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Flashcards.Kunikazu723.UserInterface.Enums;
+using Flashcards.Kunikazu723.UserInterface.Menus.Selectors;
 using Spectre.Console;
 using System;
 using System.Collections.Generic;
@@ -15,11 +16,13 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
         private readonly StudySessionsDao _studySessionDao;
         private readonly IDatabaseReader<Stack> _stacksReader;
         private readonly IFlashcardReader _flashcardReader;
-        public StudyMenu(StudySessionsDao studySessionDao, IDatabaseReader<Stack> stacksReader, IFlashcardReader flashcardReader)
+        private readonly StackSelector _stackSelector;
+        public StudyMenu(StudySessionsDao studySessionDao, IDatabaseReader<Stack> stacksReader, IFlashcardReader flashcardReader, StackSelector stackSelector)
         {
             _studySessionDao = studySessionDao;
             _stacksReader = stacksReader;
             _flashcardReader = flashcardReader;
+            _stackSelector = stackSelector;
         }
 
         public StudyAreaOptions GetUserOption()
@@ -37,28 +40,10 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             _ => throw new NotImplementedException(),
         };
 
-        private Stack? PromptForStack()
-        {
-            List<Stack> availableStacks = _stacksReader.GetAllItems();
-            if (availableStacks.Count == 0)
-            {
-                AnsiConsole.MarkupLine("[bold red]No stacks available, please create one before adding flashcards[/]");
-                return null;
-            }
-
-            string chosenStackName = AnsiConsole.Prompt(
-                new SelectionPrompt<string>()
-                    .Title("Which Stack do you wish to study?")
-                    .AddChoices(
-                        availableStacks.Select(stack => stack.Name)));
-
-            return availableStacks.FirstOrDefault(stack => stack.Name == chosenStackName);
-        }
-
         public void StudyStacks()
         {
             List<Stack> stacks = _stacksReader.GetAllItems();
-            Stack? chosenStack = PromptForStack();
+            Stack? chosenStack = _stackSelector.PromptForStack();
             if (chosenStack is null)
             {
                 return;
