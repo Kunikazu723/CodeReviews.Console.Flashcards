@@ -4,6 +4,7 @@ using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Flashcards.Kunikazu723.UserInterface.Enums;
 using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
+using Flashcards.Kunikazu723.UserInterface.Menus.Selectors;
 using Spectre.Console;
 using System;
 using System.Collections.Generic;
@@ -15,37 +16,20 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
     public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
     {
         private readonly FlashcardsDao _flashcardsDao;
-        private readonly IDatabaseReader<Stack> _stacksReader;
+        private readonly StackSelector _stackSelector;
 
         public override string BannerText { get; } = "Manage Flashcards";
 
-        public FlashcardsMenu(FlashcardsDao flashcardsDao, IDatabaseReader<Stack> stacksReader)
+        public FlashcardsMenu(FlashcardsDao flashcardsDao, StackSelector stackSelector)
         {
             _flashcardsDao = flashcardsDao;
-            _stacksReader = stacksReader;
+            _stackSelector = stackSelector;
         }
 
-        private Stack? PromptForStack()
-        {
-            List<Stack> availableStacks = _stacksReader.GetAllItems();
-            if (availableStacks.Count == 0) 
-            {
-                AnsiConsole.MarkupLine("[bold red]No stacks available, please create one before adding flashcards[/]");
-                return null;
-            }
-            
-            string chosenStackName = AnsiConsole.Prompt(
-                new SelectionPrompt<string>()
-                    .Title("Which Stack will it belong to?")
-                    .AddChoices(
-                        availableStacks.Select(stack => stack.Name)));
-
-            return availableStacks.FirstOrDefault(stack => stack.Name == chosenStackName);
-        }
-
+  
         public override void ItemInsertion()
         {
-            Stack? targetStack = PromptForStack();
+            Stack? targetStack = _stackSelector.PromptForStack();
             if (targetStack is null) 
             {
                 return;
@@ -61,15 +45,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 Back = back
             };
 
-            int rowsAffected = _flashcardsDao.InsertItem(flashcard);
-            if (rowsAffected > 0)
-            {
-                AnsiConsole.MarkupLine($"[bold green]Flashcard successfully added to {targetStack.Name}[/]");
-            }
-            else
-            {
-                AnsiConsole.MarkupLine($"[bold red]Something went wrong. No changes were made[/]");
-            }
+            _flashcardsDao.InsertItem(flashcard);
         }
 
         public override List<FlashcardDto> ItemViewing()
@@ -149,7 +125,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             bool changeStack = AnsiConsole.Confirm("Put this flashcard in another Stack?", false);
             if (changeStack)
             {
-                Stack? targetStack = PromptForStack();
+                Stack? targetStack = _stackSelector.PromptForStack();
                 if (targetStack is null)
                 {
                     throw new InvalidOperationException("No stacks found. Cannot edit a flashcard since every flashcard must belong to a stack. The flashcard should not even exist");

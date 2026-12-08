@@ -124,6 +124,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             if (sessions.Count == 0)
             {
                 AnsiConsole.MarkupLine("[bold red]No sessions available[/]");
+                return;
             }
 
             var table = new Table()

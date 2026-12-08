@@ -8,10 +8,10 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.DAOs
 {
-    public class StacksDAO : IDatabaseReader<Stack>
+    public class StacksDao : IDatabaseReader<Stack>
     {
         private readonly string _connectionString;
-        public StacksDAO(string connectionString)
+        public StacksDao(string connectionString)
         {
             _connectionString = connectionString;
         }
