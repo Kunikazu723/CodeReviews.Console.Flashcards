@@ -8,6 +8,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus.BaseClasses
 {
     public abstract class BaseMenu<TEnum> where TEnum : struct, Enum
     {
+        public abstract string BannerText { get; }
         protected static readonly Style ErrorStyle = new Style(
             foreground: Color.Red,
             decoration: Decoration.Bold
@@ -41,5 +42,31 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus.BaseClasses
                     .AddChoices(Enum.GetValues<TEnum>())
                     .UseConverter(GetLabel));
         }
+
+        public void Run()
+        {
+            bool isRunning = true;
+            while (isRunning)
+            {
+                Console.Clear();
+                DisplayBanner(BannerText);
+                var option = GetUserOption();
+                isRunning = RunOperation(option);
+                if (isRunning)
+                {
+                    AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+                    Console.ReadKey();
+                }
+            }
+        }
+
+        protected abstract bool RunOperation(TEnum option);
+        public void DisplayBanner(string text)
+        {
+            var banner = new FigletText(text)
+                .Color(Color.Aqua);
+            AnsiConsole.Write(banner);
+        }
+
     }
 }

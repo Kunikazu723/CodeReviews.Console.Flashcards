@@ -26,7 +26,7 @@ namespace Flashcards.Kunikazu723.UserInterface
             while (true)
             {
                 Console.Clear();
-                DisplayBanner("Flashcards");
+                _mainMenu.DisplayBanner("Flashcards");
 
                 AnsiConsole.MarkupLine("[bold green]Welcome to Flashcards!![/]");
                 var mainMenuOption = _mainMenu.GetUserOption();
@@ -35,13 +35,13 @@ namespace Flashcards.Kunikazu723.UserInterface
                     switch (mainMenuOption)
                     {
                         case Enums.MainMenuOptions.StudySession:
-                            StudyArea();
+                            _studyMenu.Run();
                             break;
                         case Enums.MainMenuOptions.ManageStacks:
-                            CrudMenu(_stacksMenu);
+                            _stacksMenu.Run();
                             break;
                         case Enums.MainMenuOptions.ManageFlashcards:
-                            CrudMenu(_flashcardsMenu);
+                            _flashcardsMenu.Run();
                             break;
                         case Enums.MainMenuOptions.Exit:
                             return;
@@ -61,75 +61,5 @@ namespace Flashcards.Kunikazu723.UserInterface
                 }
             }
         }
-
-
-
-
-        private void CrudMenu<T>(CrudMenuBase<T> subMenu) where T : class
-        {
-            while (true)
-            {
-                Console.Clear();
-                DisplayBanner(subMenu.BannerText);
-
-                var crudMenuOption = subMenu.GetUserOption();
-                switch (crudMenuOption)
-                {
-                    case Enums.CrudOptions.Insert:
-                        subMenu.ItemInsertion();
-                        break;
-                    case Enums.CrudOptions.GetAll:
-                        subMenu.ItemViewing();
-                        break;
-                    case Enums.CrudOptions.Update:
-                        subMenu.ItemUpdating();
-                        break;
-                    case Enums.CrudOptions.Delete:
-                        subMenu.ItemDeletion();
-                        break;
-                    case Enums.CrudOptions.Cancel:
-                        return;
-                    default:
-                        AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
-                        break;
-                }
-                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
-                Console.ReadKey();
-            }
-        }
-        private void StudyArea()
-        {
-            while (true)
-            {
-                Console.Clear();
-                DisplayBanner("Study Area");
-                var option = _studyMenu.GetUserOption();
-                switch (option)
-                {
-                    case Enums.StudyAreaOptions.StudyStacks:
-                        _studyMenu.StudyStacks();
-                        break;
-                    case Enums.StudyAreaOptions.SeeStudyHistory:
-                        _studyMenu.DisplayHistory();
-                        break;
-                    case Enums.StudyAreaOptions.Exit:
-                        return;
-                    default:
-                        throw new NotImplementedException();
-                }
-
-                AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
-                Console.ReadKey();
-            }
-        }
-
-        private void DisplayBanner(string text)
-        {
-            Console.Clear();
-            var banner = new FigletText(text)
-                .Color(Color.Aqua);
-            AnsiConsole.Write(banner);
-        }
-
     }
 }

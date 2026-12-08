@@ -17,6 +17,9 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
         private readonly StudySessionsDao _studySessionDao;
         private readonly IFlashcardReader _flashcardReader;
         private readonly StackSelector _stackSelector;
+
+        public override string BannerText => "Study Area";
+
         public StudyMenu(StudySessionsDao studySessionDao, StackSelector stackSelector, IFlashcardReader flashcardReader)
         {
             _studySessionDao = studySessionDao;
@@ -43,7 +46,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             List<Flashcard> flashcards = _flashcardReader.GetFlashcardsByStackId(chosenStack.Id);
             if (flashcards.Count  == 0)
             {
-                DisplayMessage("No flashcards available for stack {chosenStack.Name}", ErrorStyle);
+                DisplayMessage($"No flashcards available for stack {chosenStack.Name}", ErrorStyle);
                 return;
             }
             var shuffledFlashcards = flashcards.Shuffle().ToList();
@@ -111,6 +114,24 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 table.AddRow(studySession.StackName, studySession.CreatedAt.ToString(), studySession.Score.ToString());
             }
             AnsiConsole.Write(table);
+        }
+
+        protected override bool RunOperation(StudyAreaOptions option)
+        {
+            switch (option)
+            {
+                case StudyAreaOptions.StudyStacks:
+                    StudyStacks();
+                    break;
+                case StudyAreaOptions.SeeStudyHistory:
+                    DisplayHistory();
+                    break;
+                case StudyAreaOptions.Exit:
+                    return false;
+                default:
+                    throw new NotImplementedException();
+            }
+            return true;
         }
     }
 }

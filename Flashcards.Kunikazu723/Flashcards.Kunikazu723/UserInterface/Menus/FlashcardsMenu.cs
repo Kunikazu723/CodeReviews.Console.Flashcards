@@ -170,5 +170,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             CrudOptions.Cancel => "Main Menu",
             _ => throw new NotImplementedException(),
         };
+
+
     }
 }

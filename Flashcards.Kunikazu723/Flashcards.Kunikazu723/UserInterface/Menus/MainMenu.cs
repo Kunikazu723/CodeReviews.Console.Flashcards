@@ -10,6 +10,13 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
     internal class MainMenu : BaseMenu<MainMenuOptions>
     {
+        public override string BannerText => throw new NotImplementedException();
+
+        protected override bool RunOperation(MainMenuOptions option)
+        {
+            throw new NotImplementedException();
+        }
+
         protected override string GetLabel(MainMenuOptions option) => option switch
         {
             MainMenuOptions.StudySession => "Study Session Area",
