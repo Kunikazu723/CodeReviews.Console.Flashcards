@@ -1,5 +1,6 @@
 ﻿using Flashcards.Kunikazu723.UserInterface.Menus;
 using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
+using Microsoft.Data.SqlClient;
 using Spectre.Console;
 using System;
 using System.Collections.Generic;
@@ -52,7 +53,12 @@ namespace Flashcards.Kunikazu723.UserInterface
                     AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
                     Console.ReadKey();
                 }
-
+                catch (SqlException)
+                {
+                    AnsiConsole.MarkupLine("[bold red]Could not reach the database. Check that SQL Server is running and try again.[/]");
+                    AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+                    Console.ReadKey();
+                }
             }
         }
 
