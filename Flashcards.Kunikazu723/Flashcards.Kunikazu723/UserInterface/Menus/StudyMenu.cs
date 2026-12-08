@@ -42,7 +42,6 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
         public void StudyStacks()
         {
-            List<Stack> stacks = _stacksReader.GetAllItems();
             Stack? chosenStack = _stackSelector.PromptForStack();
             if (chosenStack is null)
             {
