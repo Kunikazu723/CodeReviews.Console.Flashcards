@@ -3,6 +3,7 @@ using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Flashcards.Kunikazu723.UserInterface.Enums;
+using Flashcards.Kunikazu723.UserInterface.Menus.BaseClasses;
 using Flashcards.Kunikazu723.UserInterface.Menus.Selectors;
 using Spectre.Console;
 using System;
@@ -11,7 +12,7 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
-    public class StudyMenu
+    public class StudyMenu : BaseMenu<StudyAreaOptions>
     {
         private readonly StudySessionsDao _studySessionDao;
         private readonly IFlashcardReader _flashcardReader;
@@ -23,14 +24,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             _stackSelector = stackSelector;
         }
 
-        public StudyAreaOptions GetUserOption()
-        {
-            return AnsiConsole.Prompt(
-                new SelectionPrompt<StudyAreaOptions>()
-                    .AddChoices(Enum.GetValues<StudyAreaOptions>())
-                    .UseConverter(GetLabel));
-        }
-        public string GetLabel(StudyAreaOptions option) => option switch
+        public override string GetLabel(StudyAreaOptions option) => option switch
         {
             StudyAreaOptions.StudyStacks => "Study Stacks",
             StudyAreaOptions.SeeStudyHistory => "See previous study results",

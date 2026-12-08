@@ -1,4 +1,5 @@
 ﻿using Flashcards.Kunikazu723.UserInterface.Enums;
+using Flashcards.Kunikazu723.UserInterface.Menus.BaseClasses;
 using Spectre.Console;
 using System;
 using System.Collections.Generic;
@@ -7,9 +8,9 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
-    internal class MainMenu
+    internal class MainMenu : BaseMenu<MainMenuOptions>
     {
-        private static string GetLabel(MainMenuOptions option) => option switch
+        public override string GetLabel(MainMenuOptions option) => option switch
         {
             MainMenuOptions.StudySession => "Study Session Area",
             MainMenuOptions.ManageStacks => "Manage Stacks",
@@ -17,14 +18,5 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             MainMenuOptions.Exit => "Exit App",
             _ => throw new NotImplementedException()
         };
-       
-
-        public MainMenuOptions GetUserOption()
-        {
-            return AnsiConsole.Prompt(
-                new SelectionPrompt<MainMenuOptions>()
-                .AddChoices(Enum.GetValues<MainMenuOptions>())
-                .UseConverter(GetLabel));
-        }
     }
 }
