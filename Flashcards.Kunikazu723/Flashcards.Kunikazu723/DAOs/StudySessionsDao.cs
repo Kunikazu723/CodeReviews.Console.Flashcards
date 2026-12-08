@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Microsoft.Data.SqlClient;
@@ -9,7 +10,7 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.DAOs
 {
-    public class StudySessionsDao
+    public class StudySessionsDao : IDatabaseReader<StudySession>
     {
         private readonly string _connectionString;
 

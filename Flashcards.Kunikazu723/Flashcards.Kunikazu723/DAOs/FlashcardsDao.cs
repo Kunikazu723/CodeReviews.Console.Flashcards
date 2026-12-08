@@ -6,7 +6,7 @@ using Microsoft.Data.SqlClient;
 
 namespace Flashcards.Kunikazu723.DAOs
 {
-    public class FlashcardsDao : IFlashcardReader
+    public class FlashcardsDao : IFlashcardReader, IDatabaseReader<FlashcardDto>
     {
         private readonly string _connectionString;
         public FlashcardsDao(string connectionString)
