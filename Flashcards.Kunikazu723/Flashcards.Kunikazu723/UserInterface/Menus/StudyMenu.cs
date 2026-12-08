@@ -14,13 +14,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
     public class StudyMenu
     {
         private readonly StudySessionsDao _studySessionDao;
-        private readonly IDatabaseReader<Stack> _stacksReader;
         private readonly IFlashcardReader _flashcardReader;
         private readonly StackSelector _stackSelector;
-        public StudyMenu(StudySessionsDao studySessionDao, IDatabaseReader<Stack> stacksReader, IFlashcardReader flashcardReader, StackSelector stackSelector)
+        public StudyMenu(StudySessionsDao studySessionDao, StackSelector stackSelector, IFlashcardReader flashcardReader)
         {
             _studySessionDao = studySessionDao;
-            _stacksReader = stacksReader;
             _flashcardReader = flashcardReader;
             _stackSelector = stackSelector;
         }
@@ -65,7 +63,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                     .Header("Front");
                 AnsiConsole.Write(panel);
 
-                AnsiConsole.MarkupLine("[grey]Pess Enter to reveal the answer[/]");
+                AnsiConsole.MarkupLine("[grey]Press Enter to reveal the answer[/]");
                 Console.ReadKey();
 
                 panel = new Panel(flashcard.Back)

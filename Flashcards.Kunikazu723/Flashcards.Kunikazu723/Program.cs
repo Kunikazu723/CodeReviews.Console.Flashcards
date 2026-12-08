@@ -21,7 +21,7 @@ var stackSelector = new StackSelector(stacksDao);
 var mainMenu = new MainMenu();
 var stacksMenu = new StacksMenu(stacksDao);
 var flashcardsMenu = new FlashcardsMenu(flashcardsDao, stackSelector);
-var studyMenu = new StudyMenu(studySessionsDao, stacksDao, flashcardsDao);
+var studyMenu = new StudyMenu(studySessionsDao, stackSelector, flashcardsDao);
 
 var userInteface = new UserInterface(mainMenu, stacksMenu, flashcardsMenu, studyMenu);
 userInteface.MainMenu();
