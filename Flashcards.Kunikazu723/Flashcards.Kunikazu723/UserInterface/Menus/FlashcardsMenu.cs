@@ -121,7 +121,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             };
             AnsiConsole.MarkupLine("[bold yellow]TIP: Just press Enter without typing anything to keep it as it is[/]");
             newFlashcard.Front = AnsiConsole.Ask<string>("Enter new Front for flashcard.", currentFlashcardDto.Front);
-            newFlashcard.Back = AnsiConsole.Ask<string>("Enter new Front for flashcard.", currentFlashcardDto.Back);
+            newFlashcard.Back = AnsiConsole.Ask<string>("Enter new Back for flashcard.", currentFlashcardDto.Back);
             bool changeStack = AnsiConsole.Confirm("Put this flashcard in another Stack?", false);
             if (changeStack)
             {
