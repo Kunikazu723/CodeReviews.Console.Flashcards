@@ -131,7 +131,6 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 default:
                     throw new NotImplementedException();
             }
-            WaitPrompt();
             return true;
         }
     }

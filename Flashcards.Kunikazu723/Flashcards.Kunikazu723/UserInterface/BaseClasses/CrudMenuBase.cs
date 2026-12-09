@@ -34,7 +34,6 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
                     AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
                     break;
             }
-            WaitPrompt();
             return true;
         }
     }

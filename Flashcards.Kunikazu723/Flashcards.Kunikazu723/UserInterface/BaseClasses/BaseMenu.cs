@@ -9,6 +9,7 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
     public abstract class BaseMenu<TEnum> where TEnum : struct, Enum
     {
         public abstract string BannerText { get; }
+        protected virtual bool PauseAfterOperation => true;
         protected static readonly Style ErrorStyle = new Style(
             foreground: Color.Red,
             decoration: Decoration.Bold
@@ -52,10 +53,14 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
                 DisplayBanner(BannerText);
                 var option = GetUserOption();
                 isRunning = RunOperation(option);
+                if (isRunning && PauseAfterOperation)
+                {
+                    WaitPrompt();
+                }
             }
         }
 
-        protected void WaitPrompt()
+        private void WaitPrompt()
         {
             AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
             Console.ReadKey();
