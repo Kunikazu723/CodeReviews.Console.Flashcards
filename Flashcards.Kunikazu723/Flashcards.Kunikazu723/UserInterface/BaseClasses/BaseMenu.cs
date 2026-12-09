@@ -34,7 +34,6 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
         }
 
         protected abstract string GetLabel(TEnum option);
-
         public TEnum GetUserOption()
         {
             return AnsiConsole.Prompt(
@@ -43,6 +42,7 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
                     .UseConverter(GetLabel));
         }
 
+        protected abstract bool RunOperation(TEnum option);
         public void Run()
         {
             bool isRunning = true;
@@ -52,16 +52,15 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
                 DisplayBanner(BannerText);
                 var option = GetUserOption();
                 isRunning = RunOperation(option);
-
-                if (isRunning)
-                {
-                    AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
-                    Console.ReadKey();
-                }
             }
         }
 
-        protected abstract bool RunOperation(TEnum option);
+        protected void WaitPrompt()
+        {
+            AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+            Console.ReadKey();
+        }
+
         public void DisplayBanner(string text)
         {
             var banner = new FigletText(text)
