@@ -18,7 +18,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
         private readonly FlashcardsDao _flashcardsDao;
         private readonly StackSelector _stackSelector;
 
-        public override string BannerText { get; } = "Manage Flashcards";
+        public override string BannerText { get; } = "Flashcards Manager";
 
         public FlashcardsMenu(FlashcardsDao flashcardsDao, StackSelector stackSelector)
         {

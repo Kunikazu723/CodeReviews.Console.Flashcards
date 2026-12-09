@@ -9,6 +9,7 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
     public abstract class BaseMenu<TEnum> where TEnum : struct, Enum
     {
         public abstract string BannerText { get; }
+        protected virtual string BannerFontFile => "epic.flf";
         protected virtual bool PauseAfterOperation => true;
         protected static readonly Style ErrorStyle = new Style(
             foreground: Color.Red,
@@ -68,7 +69,19 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
 
         public void DisplayBanner(string text)
         {
-            var banner = new FigletText(text)
+            var fontFilePath = Path.Combine(AppContext.BaseDirectory, "UserInterface", "FigletFonts", BannerFontFile);
+            FigletFont font;
+            try
+            {
+                font = FigletFont.Load(fontFilePath);
+            }
+            catch (FileNotFoundException ex)
+            {
+                AnsiConsole.MarkupLine($"[{ErrorStyle.ToMarkup()}]Warning: Figlet Font file [{HintStyle.ToMarkup()}]{fontFilePath}[/] not found, dispalying default font[/]");
+                font = FigletFont.Default;
+            }
+            
+            var banner = new FigletText(font, text)
                 .Color(Color.Aqua);
             AnsiConsole.Write(banner);
         }

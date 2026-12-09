@@ -11,7 +11,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
     public class StacksMenu : CrudMenuBase<Stack>
     {
-        public override string BannerText { get; } = "Manage Stacks";
+        public override string BannerText { get; } = "Stacks Manager";
         private readonly StacksDao _stacksDao;
 
         public StacksMenu(StacksDao stacksDao)
