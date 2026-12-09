@@ -1,11 +1,10 @@
 ﻿using Flashcards.Kunikazu723.UserInterface.Enums;
-using Flashcards.Kunikazu723.UserInterface.Menus.BaseClasses;
 using Spectre.Console;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Flashcards.Kunikazu723.UserInterface.Menus.Interfaces
+namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
 {
     public abstract class CrudMenuBase<T> : BaseMenu<CrudOptions> where T: class
     {

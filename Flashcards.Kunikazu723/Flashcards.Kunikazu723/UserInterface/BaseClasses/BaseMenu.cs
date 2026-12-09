@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Flashcards.Kunikazu723.UserInterface.Menus.BaseClasses
+namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
 {
     public abstract class BaseMenu<TEnum> where TEnum : struct, Enum
     {
@@ -52,6 +52,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus.BaseClasses
                 DisplayBanner(BannerText);
                 var option = GetUserOption();
                 isRunning = RunOperation(option);
+
                 if (isRunning)
                 {
                     AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");

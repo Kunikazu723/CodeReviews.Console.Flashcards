@@ -2,8 +2,8 @@
 using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
+using Flashcards.Kunikazu723.UserInterface.BaseClasses;
 using Flashcards.Kunikazu723.UserInterface.Enums;
-using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
 using Flashcards.Kunikazu723.UserInterface.Menus.Selectors;
 using Spectre.Console;
 using System;

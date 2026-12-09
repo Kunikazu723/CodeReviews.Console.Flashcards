@@ -5,7 +5,7 @@ using Flashcards.Kunikazu723.Models;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.Data.SqlClient;
-using Flashcards.Kunikazu723.UserInterface.Menus.Interfaces;
+using Flashcards.Kunikazu723.UserInterface.BaseClasses;
 
 namespace Flashcards.Kunikazu723.UserInterface.Menus
 {
