@@ -40,25 +40,25 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
                     .UseConverter(GetLabel));
         }
 
-        protected abstract bool RunOperation(TEnumOptions option);
+        protected abstract bool RunOperationAndStayAtMenu(TEnumOptions option);
         public void Run()
         {
-            bool isRunning = true;
-            while (isRunning)
+            bool satyAtMenu = true;
+            while (satyAtMenu)
             {
                 Console.Clear();
                 DisplayBanner(BannerText);
                 var option = GetUserOption();
                 try
                 {
-                    isRunning = RunOperation(option);
+                    satyAtMenu = RunOperationAndStayAtMenu(option);
 
                 }
                 catch (Exception ex)
                 {
                     DisplayMessage($"An error has occured:\n\t{ex.Message}", ErrorStyle);
                 }
-                if (isRunning && PauseAfterOperation)
+                if (satyAtMenu && PauseAfterOperation)
                 {
                     WaitPrompt();
                 }

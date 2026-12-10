@@ -9,7 +9,7 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
         public abstract void ItemDeletion();
         public abstract void ItemUpdating();
         public abstract List<T>? ItemViewing();
-        protected override bool RunOperation(CrudMenuOptions option)
+        protected override bool RunOperationAndStayAtMenu(CrudMenuOptions option)
         {
             switch (option)
             {

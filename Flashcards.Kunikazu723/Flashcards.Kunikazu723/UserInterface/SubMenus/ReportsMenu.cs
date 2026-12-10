@@ -23,7 +23,7 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
             _ => throw new NotImplementedException(),
         };
 
-        protected override bool RunOperation(ReportMenuOptions option)
+        protected override bool RunOperationAndStayAtMenu(ReportMenuOptions option)
         {
             switch (option)
             {

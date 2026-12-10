@@ -35,8 +35,9 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
             _ => throw new NotImplementedException(),
         };
 
-        protected override bool RunOperation(StudyAreaOptions option)
+        protected override bool RunOperationAndStayAtMenu(StudyAreaOptions option)
         {
+            bool stayAtMenu = true;
             switch (option)
             {
                 case StudyAreaOptions.StudyStacks:
@@ -47,13 +48,15 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
                     break;
                 case StudyAreaOptions.ReportsMenu:
                     _reportsMenu.Run();
+                    stayAtMenu = false;
                     break;
                 case StudyAreaOptions.Exit:
-                    return false;
+                    stayAtMenu = false;
+                    break;
                 default:
                     throw new NotImplementedException();
             }
-            return true;
+            return stayAtMenu;
         }
 
         public void StudyStacks()

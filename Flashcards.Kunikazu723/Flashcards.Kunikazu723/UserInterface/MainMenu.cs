@@ -19,7 +19,7 @@ namespace Flashcards.Kunikazu723.UserInterface
         public override string BannerText => "Flashcards";
         protected override bool PauseAfterOperation => false;
 
-        protected override bool RunOperation(MainMenuOptions option)
+        protected override bool RunOperationAndStayAtMenu(MainMenuOptions option)
         {
             switch (option)
             {
