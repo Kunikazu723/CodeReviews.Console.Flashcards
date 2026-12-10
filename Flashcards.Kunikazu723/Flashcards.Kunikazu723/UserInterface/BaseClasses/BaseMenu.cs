@@ -2,7 +2,7 @@
 
 namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
 {
-    public abstract class BaseMenu<TEnum> where TEnum : struct, Enum
+    public abstract class BaseMenu<TEnumOptions> where TEnumOptions : struct, Enum
     {
         public abstract string BannerText { get; }
         protected virtual string BannerFontFile => "epic.flf";
@@ -31,16 +31,16 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
             AnsiConsole.Write(new Text(message + '\n', style));
         }
 
-        protected abstract string GetLabel(TEnum option);
-        public TEnum GetUserOption()
+        protected abstract string GetLabel(TEnumOptions option);
+        public TEnumOptions GetUserOption()
         {
             return AnsiConsole.Prompt(
-                new SelectionPrompt<TEnum>()
-                    .AddChoices(Enum.GetValues<TEnum>())
+                new SelectionPrompt<TEnumOptions>()
+                    .AddChoices(Enum.GetValues<TEnumOptions>())
                     .UseConverter(GetLabel));
         }
 
-        protected abstract bool RunOperation(TEnum option);
+        protected abstract bool RunOperation(TEnumOptions option);
         public void Run()
         {
             bool isRunning = true;
