@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Flashcards.Kunikazu723.DTO
+﻿namespace Flashcards.Kunikazu723.DTO
 {
     public class StudySessionDto
     {

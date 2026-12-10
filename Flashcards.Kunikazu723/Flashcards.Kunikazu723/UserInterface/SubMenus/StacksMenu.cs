@@ -2,12 +2,10 @@
 using Flashcards.Kunikazu723.UserInterface.Enums;
 using Spectre.Console;
 using Flashcards.Kunikazu723.Models;
-using System.Collections.Generic;
-using System.Text;
 using Microsoft.Data.SqlClient;
 using Flashcards.Kunikazu723.UserInterface.BaseClasses;
 
-namespace Flashcards.Kunikazu723.UserInterface.Menus
+namespace Flashcards.Kunikazu723.UserInterface.SubMenus
 {
     public class StacksMenu : CrudMenuBase<Stack>
     {
@@ -123,7 +121,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             var newName = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Enter new Name[/]");
             while (stacks.FirstOrDefault(stack => stack.Name == newName) is not null)
             {
-                newName = AnsiConsole.Ask<string>($"[{ErrorStyle}]{newName} is taken. Please enter an [bold blue]unique name[/][/]");
+                newName = AnsiConsole.Ask<string>($"[{ErrorStyle.ToMarkup()}]{newName} is taken. Please enter an [bold blue]unique name[/][/]");
             }
 
             var table = new Table()

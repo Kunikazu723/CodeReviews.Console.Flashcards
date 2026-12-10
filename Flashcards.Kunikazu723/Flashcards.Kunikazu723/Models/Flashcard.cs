@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Flashcards.Kunikazu723.Models
+﻿namespace Flashcards.Kunikazu723.Models
 {
     public class Flashcard
     {

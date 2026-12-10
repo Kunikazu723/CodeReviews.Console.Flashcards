@@ -1,7 +1,7 @@
 ﻿using Flashcards.Kunikazu723.DAOs;
 using Flashcards.Kunikazu723.UserInterface;
-using Flashcards.Kunikazu723.UserInterface.Menus;
-using Flashcards.Kunikazu723.UserInterface.Menus.Selectors;
+using Flashcards.Kunikazu723.UserInterface.SubMenus;
+using Flashcards.Kunikazu723.UserInterface.SubMenus.Selectors;
 using Microsoft.Extensions.Configuration;
 
 var config = new ConfigurationBuilder()
@@ -15,12 +15,14 @@ string connectionString = config.GetConnectionString("DefaultConnection")
 var stacksDao = new StacksDao(connectionString);
 var flashcardsDao = new FlashcardsDao(connectionString);
 var studySessionsDao = new StudySessionsDao(connectionString);
+var reportsDao = new ReportsDao(connectionString);
 
 var stackSelector = new StackSelector(stacksDao);
 
+var reportsMenu = new ReportsMenu(reportsDao);
 var stacksMenu = new StacksMenu(stacksDao);
 var flashcardsMenu = new FlashcardsMenu(flashcardsDao, stackSelector);
-var studyMenu = new StudyMenu(studySessionsDao, stackSelector, flashcardsDao);
+var studyMenu = new StudyMenu(studySessionsDao, stackSelector, flashcardsDao, reportsMenu);
 
 var mainMenu = new MainMenu(stacksMenu, flashcardsMenu, studyMenu);
 mainMenu.Run();

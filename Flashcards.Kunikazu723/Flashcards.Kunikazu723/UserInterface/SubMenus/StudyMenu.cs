@@ -4,36 +4,57 @@ using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Flashcards.Kunikazu723.UserInterface.BaseClasses;
 using Flashcards.Kunikazu723.UserInterface.Enums;
-using Flashcards.Kunikazu723.UserInterface.Menus.Selectors;
+using Flashcards.Kunikazu723.UserInterface.SubMenus.Selectors;
 using Spectre.Console;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Flashcards.Kunikazu723.UserInterface.Menus
+namespace Flashcards.Kunikazu723.UserInterface.SubMenus
 {
     public class StudyMenu : BaseMenu<StudyAreaOptions>
     {
         private readonly StudySessionsDao _studySessionDao;
         private readonly IFlashcardReader _flashcardReader;
         private readonly StackSelector _stackSelector;
+        private readonly ReportsMenu _reportsMenu;
 
         public override string BannerText => "Study Area";
 
-        public StudyMenu(StudySessionsDao studySessionDao, StackSelector stackSelector, IFlashcardReader flashcardReader)
+        public StudyMenu(StudySessionsDao studySessionDao, StackSelector stackSelector, IFlashcardReader flashcardReader, ReportsMenu reportsMenu)
         {
             _studySessionDao = studySessionDao;
             _flashcardReader = flashcardReader;
             _stackSelector = stackSelector;
+            _reportsMenu = reportsMenu;
         }
 
         protected override string GetLabel(StudyAreaOptions option) => option switch
         {
             StudyAreaOptions.StudyStacks => "Study Stacks",
             StudyAreaOptions.SeeStudyHistory => "See previous study results",
+            StudyAreaOptions.ReportsMenu => "Generate Reports",
             StudyAreaOptions.Exit => "Main Menu",
             _ => throw new NotImplementedException(),
         };
+
+        protected override bool RunOperation(StudyAreaOptions option)
+        {
+            switch (option)
+            {
+                case StudyAreaOptions.StudyStacks:
+                    StudyStacks();
+                    break;
+                case StudyAreaOptions.SeeStudyHistory:
+                    DisplayHistory();
+                    break;
+                case StudyAreaOptions.ReportsMenu:
+                    _reportsMenu.Run();
+                    break;
+                case StudyAreaOptions.Exit:
+                    return false;
+                default:
+                    throw new NotImplementedException();
+            }
+            return true;
+        }
 
         public void StudyStacks()
         {
@@ -126,22 +147,6 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             AnsiConsole.Write(table);
         }
 
-        protected override bool RunOperation(StudyAreaOptions option)
-        {
-            switch (option)
-            {
-                case StudyAreaOptions.StudyStacks:
-                    StudyStacks();
-                    break;
-                case StudyAreaOptions.SeeStudyHistory:
-                    DisplayHistory();
-                    break;
-                case StudyAreaOptions.Exit:
-                    return false;
-                default:
-                    throw new NotImplementedException();
-            }
-            return true;
-        }
+
     }
 }

@@ -1,8 +1,4 @@
-﻿using Flashcards.Kunikazu723.UserInterface.Enums;
-using Spectre.Console;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Spectre.Console;
 
 namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
 {
@@ -53,7 +49,15 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
                 Console.Clear();
                 DisplayBanner(BannerText);
                 var option = GetUserOption();
-                isRunning = RunOperation(option);
+                try
+                {
+                    isRunning = RunOperation(option);
+
+                }
+                catch (Exception ex)
+                {
+                    DisplayMessage($"An error has occured:\n\t{ex.Message}", ErrorStyle);
+                }
                 if (isRunning && PauseAfterOperation)
                 {
                     WaitPrompt();
@@ -63,7 +67,7 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
 
         private void WaitPrompt()
         {
-            AnsiConsole.MarkupLine("[grey]Press Any Key to Continue[/]");
+            DisplayMessage("Press Any Key to Continue", HintStyle);
             Console.ReadKey();
         }
 
@@ -75,7 +79,7 @@ namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
             {
                 font = FigletFont.Load(fontFilePath);
             }
-            catch (FileNotFoundException ex)
+            catch (FileNotFoundException)
             {
                 AnsiConsole.MarkupLine($"[{ErrorStyle.ToMarkup()}]Warning: Figlet Font file [{HintStyle.ToMarkup()}]{fontFilePath}[/] not found, dispalying default font[/]");
                 font = FigletFont.Default;

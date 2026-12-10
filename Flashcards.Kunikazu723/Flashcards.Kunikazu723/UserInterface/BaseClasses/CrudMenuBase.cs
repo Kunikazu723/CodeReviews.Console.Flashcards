@@ -1,8 +1,5 @@
 ﻿using Flashcards.Kunikazu723.UserInterface.Enums;
 using Spectre.Console;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
 {

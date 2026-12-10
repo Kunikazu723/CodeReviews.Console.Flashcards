@@ -3,10 +3,6 @@ using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Data.SqlTypes;
-using System.Text;
 
 namespace Flashcards.Kunikazu723.DAOs
 {

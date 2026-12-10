@@ -1,12 +1,8 @@
-﻿using Flashcards.Kunikazu723.DAOs;
-using Flashcards.Kunikazu723.DAOs.Interfaces;
+﻿using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.Models;
 using Spectre.Console;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Flashcards.Kunikazu723.UserInterface.Menus.Selectors
+namespace Flashcards.Kunikazu723.UserInterface.SubMenus.Selectors
 {
     public class StackSelector
     {

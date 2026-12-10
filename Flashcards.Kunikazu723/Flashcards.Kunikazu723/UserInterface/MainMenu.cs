@@ -1,6 +1,6 @@
 ﻿using Flashcards.Kunikazu723.UserInterface.BaseClasses;
 using Flashcards.Kunikazu723.UserInterface.Enums;
-using Flashcards.Kunikazu723.UserInterface.Menus;
+using Flashcards.Kunikazu723.UserInterface.SubMenus;
 
 namespace Flashcards.Kunikazu723.UserInterface
 {

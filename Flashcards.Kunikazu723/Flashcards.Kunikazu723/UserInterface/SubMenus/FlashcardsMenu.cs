@@ -1,17 +1,12 @@
 ﻿using Flashcards.Kunikazu723.DAOs;
-using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Flashcards.Kunikazu723.UserInterface.BaseClasses;
 using Flashcards.Kunikazu723.UserInterface.Enums;
-using Flashcards.Kunikazu723.UserInterface.Menus.Selectors;
+using Flashcards.Kunikazu723.UserInterface.SubMenus.Selectors;
 using Spectre.Console;
-using System;
-using System.Collections.Generic;
-using System.Net.Sockets;
-using System.Text;
 
-namespace Flashcards.Kunikazu723.UserInterface.Menus
+namespace Flashcards.Kunikazu723.UserInterface.SubMenus
 {
     public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
     {
@@ -73,7 +68,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             FlashcardDto? selectedDto = flashcardDtos.FirstOrDefault(flashcardDto => flashcardDto.PresentationId == selectedId);
             if (selectedDto is null)
             {
-                DisplayMessage("Flashcard with ID {selectedId} not found", ErrorStyle);
+                DisplayMessage($"Flashcard with ID {selectedId} not found", ErrorStyle);
             }
             return selectedDto;
         }
