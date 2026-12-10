@@ -25,17 +25,12 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
 
         protected override bool RunOperationAndStayAtMenu(ReportMenuOptions option)
         {
-            switch (option)
+            if (option == ReportMenuOptions.Exit)
             {
-                case ReportMenuOptions.SessionsPerMonthPerStack:
-                    RunAmountSessionsPerMonthPerStack();
-                    break;
-                case ReportMenuOptions.AvgScorePerMonthPerStack:
-                    RunAvgScorePerMonthPerStack();
-                    break;
-                case ReportMenuOptions.Exit:
-                    return false;
+                return false;
             }
+            RunAggregatorReport(option);
+
             return true;
         }
 
@@ -70,7 +65,7 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
             }
             return table;
         }
-        private void RunAmountSessionsPerMonthPerStack()
+        private void RunAggregatorReport(ReportMenuOptions reportType)
         {
             int? chosenYear = PromptForYear();
             if (chosenYear is null)
@@ -78,26 +73,25 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
                 DisplayMessage("No available years. Partake in at least one study session before generating reports", ErrorStyle);
                 return;
             }
-            List<AmountSessionPerMonthReportDto> reportRows = _reportsDao.GetAmounSessionPerMonthReport(chosenYear.Value);
 
-
-            var table = BuildTable(reportRows, $"Amount of Sessions in {chosenYear}");
-
-            AnsiConsole.Write(table);
-        }
-        private void RunAvgScorePerMonthPerStack()
-        {
-            int? chosenYear = PromptForYear();
-            if (chosenYear is null)
+            var reportRows = new List<MonthlyAggregatorReportDto>();
+            var reportLabel = "";
+            switch (reportType)
             {
-                DisplayMessage("No available years. Partake in at least one study session before generating reports", ErrorStyle);
-                return;
+                case ReportMenuOptions.SessionsPerMonthPerStack:
+                    reportRows = _reportsDao.GetAmounSessionPerMonthReport(chosenYear.Value);
+                    reportLabel = "Amount of Sessions";
+                    break;
+                case ReportMenuOptions.AvgScorePerMonthPerStack:
+                    reportRows = _reportsDao.GetAvgScorePerMonthPerStackReport(chosenYear.Value);
+                    reportLabel = "Average per Stack";
+                    break;
+                case ReportMenuOptions.Exit:
+                    return;
             }
-            List<AvgScorePerMonthReportDto> reportRows = _reportsDao.GetAvgScorePerMonthPerStackReport(chosenYear.Value);
 
 
-            var table = BuildTable(reportRows, $"Average Score of Sessions in {chosenYear}");
-
+            var table = BuildTable(reportRows, $"{reportLabel} in {chosenYear}");
             AnsiConsole.Write(table);
         }
     }

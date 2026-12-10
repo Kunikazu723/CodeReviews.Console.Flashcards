@@ -1,6 +1,10 @@
-﻿namespace Flashcards.Kunikazu723.DTO.BaseDTOs
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Flashcards.Kunikazu723.DTO
 {
-    public class BaseReport
+    public class MonthlyAggregatorReportDto
     {
         public required string StackName { get; set; }
         public required string Jan { get; set; }

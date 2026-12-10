@@ -13,7 +13,7 @@ namespace Flashcards.Kunikazu723.DAOs
             _connectionString = connectionString;
         }
 
-        public List<AmountSessionPerMonthReportDto> GetAmounSessionPerMonthReport(int selectedYear)
+        public List<MonthlyAggregatorReportDto> GetAmounSessionPerMonthReport(int selectedYear)
         {
             var sql = @"SELECT StackName, 
                         [1] AS Jan, 
@@ -43,9 +43,9 @@ namespace Flashcards.Kunikazu723.DAOs
 	                        FOR MonthNum IN ([1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12])
                         ) AS PivotTable";
             using var connection = new SqlConnection(_connectionString);
-            return connection.Query<AmountSessionPerMonthReportDto>(sql, new {Year = selectedYear}).ToList();
+            return connection.Query<MonthlyAggregatorReportDto>(sql, new {Year = selectedYear}).ToList();
         }
-        public List<AvgScorePerMonthReportDto> GetAvgScorePerMonthPerStackReport(int selectedYear)
+        public List<MonthlyAggregatorReportDto> GetAvgScorePerMonthPerStackReport(int selectedYear)
         {
             var sql = @"SELECT StackName, 
                         ISNULL([1], 0)AS Jan, 
@@ -75,7 +75,7 @@ namespace Flashcards.Kunikazu723.DAOs
 	                        FOR MonthNum IN ([1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12])
                         ) AS PivotTable";
             using var connection = new SqlConnection(_connectionString);
-            return connection.Query<AvgScorePerMonthReportDto>(sql, new {Year = selectedYear}).ToList();
+            return connection.Query<MonthlyAggregatorReportDto>(sql, new {Year = selectedYear}).ToList();
         }
 
         public List<int> GetAvailableSessionYears()
