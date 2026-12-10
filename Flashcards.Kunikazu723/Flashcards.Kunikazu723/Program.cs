@@ -1,4 +1,5 @@
 ﻿using Flashcards.Kunikazu723.DAOs;
+using Flashcards.Kunikazu723.DataSeeders;
 using Flashcards.Kunikazu723.UserInterface;
 using Flashcards.Kunikazu723.UserInterface.SubMenus;
 using Flashcards.Kunikazu723.UserInterface.SubMenus.Selectors;
@@ -16,6 +17,10 @@ var stacksDao = new StacksDao(connectionString);
 var flashcardsDao = new FlashcardsDao(connectionString);
 var studySessionsDao = new StudySessionsDao(connectionString);
 var reportsDao = new ReportsDao(connectionString);
+
+var databaseSeeder = new Seeder(stacksDao, flashcardsDao);
+
+databaseSeeder.SeedIfEmpty(config["SeedDatabase"] == "true");
 
 var stackSelector = new StackSelector(stacksDao);
 

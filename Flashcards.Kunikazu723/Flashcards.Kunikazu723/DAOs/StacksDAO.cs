@@ -40,5 +40,12 @@ namespace Flashcards.Kunikazu723.DAOs
             using var connection = new SqlConnection(_connectionString);
             return connection.Execute(sql, stackToBeDeleted);
         }
+
+        public int GetStackCount()
+        {
+            var sql = "SELECT COUNT(*) AS StackCount FROM Stacks";
+            using var connection = new SqlConnection(_connectionString);
+            return connection.ExecuteScalar<int>(sql);
+        }
     }
 }

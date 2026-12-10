@@ -86,10 +86,9 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
                     reportRows = _reportsDao.GetAvgScorePerMonthPerStackReport(chosenYear.Value);
                     reportLabel = "Average per Stack";
                     break;
-                case ReportMenuOptions.Exit:
-                    return;
+                default:
+                    throw new NotImplementedException();
             }
-
 
             var table = BuildTable(reportRows, $"{reportLabel} in {chosenYear}");
             AnsiConsole.Write(table);

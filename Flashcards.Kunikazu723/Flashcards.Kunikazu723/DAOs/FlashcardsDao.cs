@@ -3,6 +3,7 @@ using Flashcards.Kunikazu723.DAOs.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Microsoft.Data.SqlClient;
+using System.Diagnostics;
 
 namespace Flashcards.Kunikazu723.DAOs
 {
@@ -47,6 +48,19 @@ namespace Flashcards.Kunikazu723.DAOs
             var sql = "SELECT * FROM Flashcards WHERE StackId = @stackId";
             using var connection = new SqlConnection(_connectionString);
             return connection.Query<Flashcard>(sql, new {StackId = stackId}).ToList();
+        }
+
+        public int InsertMany(List<Flashcard> flashcardsToInsert)
+        {
+            var sql = "INSERT INTO Flashcards (StackId, Front, Back) VALUES (@StackId, Front, Back)";
+            using var connection = new SqlConnection(_connectionString);
+
+            var transaction = connection.BeginTransaction();
+
+            int affectedLines = connection.Execute(sql, flashcardsToInsert);
+
+            transaction.Commit();
+            return affectedLines;
         }
     }
 }
