@@ -57,10 +57,8 @@ namespace Flashcards.Kunikazu723.DataSeeders
 
         public void SeedIfEmpty(bool doSeedDatabase)
         {
-            if (!doSeedDatabase)
-            {
+            if (!doSeedDatabase || _stacksDao.GetStackCount() > 0)
                 return;
-            }
             
             List<string> stackNames = stacksWithFlashcards.Keys.ToList();
             foreach (string stackName in stackNames)

@@ -1,4 +1,5 @@
-﻿using Flashcards.Kunikazu723.DAOs;
+﻿using Flashcards.Kunikazu723;
+using Flashcards.Kunikazu723.DAOs;
 using Flashcards.Kunikazu723.DataSeeders;
 using Flashcards.Kunikazu723.UserInterface;
 using Flashcards.Kunikazu723.UserInterface.SubMenus;
@@ -13,6 +14,9 @@ var config = new ConfigurationBuilder()
 string connectionString = config.GetConnectionString("DefaultConnection") 
     ?? throw new ArgumentException("Connection string is null");
 
+var tableBuilder = new TableBuilder(connectionString);
+tableBuilder.CreateTables();
+
 var stacksDao = new StacksDao(connectionString);
 var flashcardsDao = new FlashcardsDao(connectionString);
 var studySessionsDao = new StudySessionsDao(connectionString);
@@ -20,7 +24,7 @@ var reportsDao = new ReportsDao(connectionString);
 
 var databaseSeeder = new Seeder(stacksDao, flashcardsDao);
 
-databaseSeeder.SeedIfEmpty(config["SeedDatabase"] == "true");
+databaseSeeder.SeedIfEmpty(config["SeedDatabase"]?.ToLower() == "true");
 
 var stackSelector = new StackSelector(stacksDao);
 

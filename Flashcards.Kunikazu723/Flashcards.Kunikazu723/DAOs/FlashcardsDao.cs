@@ -52,12 +52,12 @@ namespace Flashcards.Kunikazu723.DAOs
 
         public int InsertMany(List<Flashcard> flashcardsToInsert)
         {
-            var sql = "INSERT INTO Flashcards (StackId, Front, Back) VALUES (@StackId, Front, Back)";
+            var sql = "INSERT INTO Flashcards (StackId, Front, Back) VALUES (@StackId, @Front, @Back)";
             using var connection = new SqlConnection(_connectionString);
-
+            connection.Open();
             var transaction = connection.BeginTransaction();
 
-            int affectedLines = connection.Execute(sql, flashcardsToInsert);
+            int affectedLines = connection.Execute(sql, flashcardsToInsert, transaction);
 
             transaction.Commit();
             return affectedLines;
