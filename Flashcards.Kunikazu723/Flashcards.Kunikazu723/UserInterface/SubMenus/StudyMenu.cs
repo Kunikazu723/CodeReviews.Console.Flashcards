@@ -50,7 +50,9 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                 return;
             }
             var shuffledFlashcards = flashcards.Shuffle().ToList();
-            int score = 0;
+            int correctAnswers = 0;
+            int totalQuestions = shuffledFlashcards.Count;
+
             foreach ( Flashcard flashcard in shuffledFlashcards)
             {
                 var (left, top) = Console.GetCursorPosition();
@@ -69,22 +71,23 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
                 bool incrementScore = AnsiConsole.Confirm($"[{PromptStyle.ToMarkup()}]Remembered correctly?[/]");
                 if (incrementScore) 
-                    score++;
+                    correctAnswers++;
 
                 Console.SetCursorPosition(left, top);
                 Console.Write("\x1b[0J"); 
             }
 
-
+            decimal finalScore = CalculateFinalScore(correctAnswers, totalQuestions);
             int rowsAffected = _studySessionDao.InsertItem(
                 new StudySession()
                 {
-                    Score = score,
+                    Score = finalScore,
                     StackId = chosenStack.Id
                 });
 
-            AnsiConsole.MarkupLine($"[bold yellow]Final Score [/] -> [bold blue]{score}[/] out of [bold blue]{shuffledFlashcards.Count}[/]");
-            if (score == shuffledFlashcards.Count)
+            AnsiConsole.MarkupLine($"[bold yellow]Correct[/] -> [bold blue]{correctAnswers}[/] out of [bold blue]{shuffledFlashcards.Count}[/]");
+            AnsiConsole.MarkupLine($"[bold yellow]Final Score -> {finalScore}/10[/]");
+            if (correctAnswers == totalQuestions)
             {
                 DisplayMessage("You Aced it! Congratulations!", SucessStyle);
             }
@@ -93,6 +96,11 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             {
                 DisplayMessage("An error have occured, this session's results won't be saved. Sorry!", ErrorStyle);
             }
+        }
+
+        public decimal CalculateFinalScore(int correctAnswers, int allAnswers)
+        {
+            return decimal.Round(((decimal)correctAnswers / allAnswers) * 10, 2, MidpointRounding.AwayFromZero);
         }
 
         public void DisplayHistory()
@@ -108,7 +116,9 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
 
             var table = new Table()
                 .Title("Study History")
-                .AddColumns("Stack", "Date", "Score");
+                .AddColumns("Stack", "Date")
+                .AddColumn("Score", col => col.RightAligned());
+
             foreach (StudySessionDto studySession in sessions)
             {
                 table.AddRow(studySession.StackName, studySession.CreatedAt.ToString(), studySession.Score.ToString());

@@ -9,7 +9,7 @@ namespace Flashcards.Kunikazu723.DTO
         public int Id { get; set; }
         public int StackId { get; set; }
         public string StackName { get; set; } = string.Empty;
-        public int Score { get; set; }
+        public decimal Score { get; set; }
         public DateTime CreatedAt { get; set; }
     }
 }
