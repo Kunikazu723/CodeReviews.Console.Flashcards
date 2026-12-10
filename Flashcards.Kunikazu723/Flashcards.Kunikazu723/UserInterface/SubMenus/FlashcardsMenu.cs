@@ -161,13 +161,13 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             return table;
         }
 
-        protected override string GetLabel(CrudOptions option) => option switch
+        protected override string GetLabel(CrudMenuOptions option) => option switch
         {
-            CrudOptions.Insert => "Insert New Flashcard",
-            CrudOptions.GetAll => "View All Flashcards",
-            CrudOptions.Update => "Update existing Flashcard",
-            CrudOptions.Delete => "Delete a Flashcard",
-            CrudOptions.Cancel => "Main Menu",
+            CrudMenuOptions.Insert => "Insert New Flashcard",
+            CrudMenuOptions.GetAll => "View All Flashcards",
+            CrudMenuOptions.Update => "Update existing Flashcard",
+            CrudMenuOptions.Delete => "Delete a Flashcard",
+            CrudMenuOptions.Cancel => "Main Menu",
             _ => throw new NotImplementedException(),
         };
 

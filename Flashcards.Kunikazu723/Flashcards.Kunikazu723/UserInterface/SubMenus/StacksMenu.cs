@@ -19,13 +19,13 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
             _stacksDao = stacksDao;
         }
 
-        protected override string GetLabel(CrudOptions option) => option switch
+        protected override string GetLabel(CrudMenuOptions option) => option switch
         {
-            CrudOptions.Insert => "Create new Stack",
-            CrudOptions.GetAll => "Show All Stacks",
-            CrudOptions.Update => "Update Stack",
-            CrudOptions.Delete => "Delete Stack",
-            CrudOptions.Cancel => "Main Menu",
+            CrudMenuOptions.Insert => "Create new Stack",
+            CrudMenuOptions.GetAll => "Show All Stacks",
+            CrudMenuOptions.Update => "Update Stack",
+            CrudMenuOptions.Delete => "Delete Stack",
+            CrudMenuOptions.Cancel => "Main Menu",
             _ => throw new NotImplementedException()
         };
 

@@ -6,29 +6,29 @@ using System.Text;
 
 namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
 {
-    public abstract class CrudMenuBase<T> : BaseMenu<CrudOptions> where T: class
+    public abstract class CrudMenuBase<T> : BaseMenu<CrudMenuOptions> where T: class
     {
         public abstract void ItemInsertion();
         public abstract void ItemDeletion();
         public abstract void ItemUpdating();
         public abstract List<T>? ItemViewing();
-        protected override bool RunOperation(CrudOptions option)
+        protected override bool RunOperation(CrudMenuOptions option)
         {
             switch (option)
             {
-                case Enums.CrudOptions.Insert:
+                case Enums.CrudMenuOptions.Insert:
                     ItemInsertion();
                     break;
-                case Enums.CrudOptions.GetAll:
+                case Enums.CrudMenuOptions.GetAll:
                     ItemViewing();
                     break;
-                case Enums.CrudOptions.Update:
+                case Enums.CrudMenuOptions.Update:
                     ItemUpdating();
                     break;
-                case Enums.CrudOptions.Delete:
+                case Enums.CrudMenuOptions.Delete:
                     ItemDeletion();
                     break;
-                case Enums.CrudOptions.Cancel:
+                case Enums.CrudMenuOptions.Cancel:
                     return false;
                 default:
                     AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
