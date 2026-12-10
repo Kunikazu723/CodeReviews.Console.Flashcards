@@ -60,7 +60,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                     .Header("Front");
                 AnsiConsole.Write(panel);
 
-                AnsiConsole.MarkupLine($"[{HintStyle.ToMarkup()}]Press Enter to reveal the answer[/]");
+                DisplayMessage("Press Enter to reveal the answer", HintStyle);
                 Console.ReadKey();
 
                 panel = new Panel(flashcard.Back)
@@ -83,7 +83,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus
                     StackId = chosenStack.Id
                 });
 
-            AnsiConsole.MarkupLine($"[bold yellow]Final Score [/] -> [bold blue]{score}[/]");
+            AnsiConsole.MarkupLine($"[bold yellow]Final Score [/] -> [bold blue]{score}[/] out of [bold blue]{shuffledFlashcards.Count}[/]");
             if (score == shuffledFlashcards.Count)
             {
                 DisplayMessage("You Aced it! Congratulations!", SucessStyle);

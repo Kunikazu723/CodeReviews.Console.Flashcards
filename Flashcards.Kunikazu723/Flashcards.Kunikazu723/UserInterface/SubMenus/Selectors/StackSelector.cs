@@ -28,7 +28,7 @@ namespace Flashcards.Kunikazu723.UserInterface.Menus.Selectors
 
             string chosenStackName = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
-                    .Title("Which Stack will it belong to?")
+                    .Title("Select a stack")
                     .AddChoices(
                         availableStacks.Select(stack => stack.Name)));
 
