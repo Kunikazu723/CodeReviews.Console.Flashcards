@@ -1,5 +1,5 @@
-﻿using Flashcards.Kunikazu723.DAOs;
-using Flashcards.Kunikazu723.DAOs.Interfaces;
+﻿using Flashcards.Kunikazu723.Dao;
+using Flashcards.Kunikazu723.Dao.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Flashcards.Kunikazu723.UserInterface.BaseClasses;

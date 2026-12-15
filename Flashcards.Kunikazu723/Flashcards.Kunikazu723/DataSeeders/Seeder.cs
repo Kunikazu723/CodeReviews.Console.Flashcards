@@ -1,7 +1,5 @@
-﻿using Flashcards.Kunikazu723.DAOs;
+﻿using Flashcards.Kunikazu723.Dao;
 using Flashcards.Kunikazu723.Models;
-using System.Diagnostics;
-using System.Security.Cryptography;
 
 namespace Flashcards.Kunikazu723.DataSeeders;
 
@@ -16,7 +14,7 @@ public class Seeder
         _flashcardsDao = flashcardsDao;
         _studySessionsDao = studySessionDao;
     }
-    private IReadOnlyDictionary<string, (string Front, string Back)[]> stacksWithFlashcards = new Dictionary<string, (string Front, string Back)[]>()
+    private IReadOnlyDictionary<string, (string Front, string Back)[]> _stacksWithFlashcards = new Dictionary<string, (string Front, string Back)[]>()
     {
         ["Physics Formulas"] = [("F = ?", "m * a"), ("P (pressure) = ?", "F / A"), ("V (volt) = ?", "I * R"), ("Velocity = ?", "dS/dt"), ("Acceleration = ?", "dV/dt"),],
         ["SQL Commands"] =
@@ -63,7 +61,7 @@ public class Seeder
         if (!doSeedDatabase || _stacksDao.GetStackCount() > 0)
             return;
         
-        List<string> stackNames = stacksWithFlashcards.Keys.ToList();
+        List<string> stackNames = _stacksWithFlashcards.Keys.ToList();
         foreach (string stackName in stackNames)
         {
             int insertedStackId = _stacksDao.InsertItem(new Stack { Name = stackName });
@@ -105,7 +103,7 @@ public class Seeder
     private List<Flashcard> GenerateFlashcards(int insertedStackId, string stackName)
     {
         List<Flashcard> flashcardsToInsert = [];
-        foreach ((string FlashcardFront, string FlashcardBack) in stacksWithFlashcards[stackName])
+        foreach ((string FlashcardFront, string FlashcardBack) in _stacksWithFlashcards[stackName])
         {
             flashcardsToInsert.Add(new Flashcard
             {

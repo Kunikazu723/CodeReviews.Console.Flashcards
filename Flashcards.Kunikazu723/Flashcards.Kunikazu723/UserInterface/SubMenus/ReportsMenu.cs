@@ -1,4 +1,4 @@
-﻿using Flashcards.Kunikazu723.DAOs;
+﻿using Flashcards.Kunikazu723.Dao;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.UserInterface.BaseClasses;
 using Flashcards.Kunikazu723.UserInterface.Enums;

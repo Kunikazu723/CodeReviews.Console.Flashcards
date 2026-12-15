@@ -1,6 +1,6 @@
 ﻿using Flashcards.Kunikazu723.Models;
 
-namespace Flashcards.Kunikazu723.DAOs.Interfaces;
+namespace Flashcards.Kunikazu723.Dao.Interfaces;
 
 public interface IFlashcardReader
 {

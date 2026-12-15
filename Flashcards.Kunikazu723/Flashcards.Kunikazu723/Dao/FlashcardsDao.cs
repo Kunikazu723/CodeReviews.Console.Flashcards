@@ -1,11 +1,10 @@
 ﻿using Dapper;
-using Flashcards.Kunikazu723.DAOs.Interfaces;
+using Flashcards.Kunikazu723.Dao.Interfaces;
 using Flashcards.Kunikazu723.DTO;
 using Flashcards.Kunikazu723.Models;
 using Microsoft.Data.SqlClient;
-using System.Diagnostics;
 
-namespace Flashcards.Kunikazu723.DAOs;
+namespace Flashcards.Kunikazu723.Dao;
 
 public class FlashcardsDao : IFlashcardReader, IDatabaseReader<FlashcardDto>
 {

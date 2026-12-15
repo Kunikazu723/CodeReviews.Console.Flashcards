@@ -2,7 +2,7 @@
 using Flashcards.Kunikazu723.DTO;
 using Microsoft.Data.SqlClient;
 
-namespace Flashcards.Kunikazu723.DAOs;
+namespace Flashcards.Kunikazu723.Dao;
 
 public class ReportsDao 
 {

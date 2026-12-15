@@ -1,5 +1,4 @@
 ﻿using Flashcards.Kunikazu723;
-using Flashcards.Kunikazu723.DAOs;
 using Flashcards.Kunikazu723.DataSeeders;
 using Flashcards.Kunikazu723.UserInterface;
 using Flashcards.Kunikazu723.UserInterface.SubMenus;

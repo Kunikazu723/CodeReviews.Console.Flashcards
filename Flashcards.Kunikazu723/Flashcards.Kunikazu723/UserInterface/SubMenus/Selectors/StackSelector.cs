@@ -1,4 +1,4 @@
-﻿using Flashcards.Kunikazu723.DAOs.Interfaces;
+﻿using Flashcards.Kunikazu723.Dao.Interfaces;
 using Flashcards.Kunikazu723.Models;
 using Spectre.Console;
 

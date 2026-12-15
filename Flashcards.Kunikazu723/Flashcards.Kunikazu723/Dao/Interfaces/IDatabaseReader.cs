@@ -1,4 +1,4 @@
-﻿namespace Flashcards.Kunikazu723.DAOs.Interfaces;
+﻿namespace Flashcards.Kunikazu723.Dao.Interfaces;
 
 public interface IDatabaseReader<T> where T : class
 {

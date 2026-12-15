@@ -1,9 +1,9 @@
-﻿using Flashcards.Kunikazu723.DAOs;
-using Flashcards.Kunikazu723.UserInterface.Enums;
+﻿using Flashcards.Kunikazu723.UserInterface.Enums;
 using Spectre.Console;
 using Flashcards.Kunikazu723.Models;
 using Microsoft.Data.SqlClient;
 using Flashcards.Kunikazu723.UserInterface.BaseClasses;
+using Flashcards.Kunikazu723.Dao;
 
 namespace Flashcards.Kunikazu723.UserInterface.SubMenus;
 
