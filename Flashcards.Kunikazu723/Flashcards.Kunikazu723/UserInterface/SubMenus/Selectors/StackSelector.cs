@@ -18,7 +18,7 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus.Selectors
             List<Stack> availableStacks = _stacksReader.GetAllItems();
             if (availableStacks.Count == 0)
             {
-                AnsiConsole.MarkupLine("[bold red]No stacks available, please create one before adding flashcards[/]");
+                AnsiConsole.MarkupLine("[bold red]No stacks available[/]");
                 return null;
             }
 

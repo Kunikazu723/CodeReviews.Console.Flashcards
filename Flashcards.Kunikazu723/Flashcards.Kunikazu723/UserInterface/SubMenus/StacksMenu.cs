@@ -27,6 +27,25 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
             _ => throw new NotImplementedException()
         };
 
+        private Stack? PromptStackByName(List<Stack> stacks)
+        {
+            var cancelDeletionOption = "CANCEL";
+
+            var chosenStackName = AnsiConsole.Prompt(
+                new TextPrompt<string>("")
+                    .PromptStyle(PromptStyle)
+                    .DefaultValue(cancelDeletionOption)
+                    .DefaultValueStyle(ErrorStyle)
+                    .AddChoices(stacks.Select(stack => stack.Name))
+                    .HideChoices());
+            if (chosenStackName == cancelDeletionOption)
+            {
+                DisplayMessage("Operation Cancelled", SucessStyle);
+                return null;
+            }
+            return stacks.First(stack => stack.Name == chosenStackName);
+        }
+
         public override void ItemInsertion()
         {
             var stackName = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Enter new stack name[/]");
@@ -68,31 +87,15 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
 
         public override void ItemDeletion()
         {
-            var cancelDeletionOption = "CANCEL";
             List<Stack>? stacks = ItemViewing();
             if (stacks is null)
             {
                 return;
             }
 
-            var stackName = AnsiConsole.Prompt(
-                new TextPrompt<string>("")
-                    .PromptStyle(PromptStyle)
-                    .DefaultValue(cancelDeletionOption)
-                    .DefaultValueStyle(ErrorStyle)
-                    .AddChoices(stacks.Select(stack => stack.Name))
-                    .HideChoices());
-            if (stackName == cancelDeletionOption)
-            {
-                DisplayMessage("Deletion Cancelled", SucessStyle); 
-                return;
-            }
-
-            Stack? stackToBeDeleted = stacks.FirstOrDefault(stack => stack.Name == stackName);
-
+            Stack? stackToBeDeleted = PromptStackByName(stacks);
             if (stackToBeDeleted is null)
             {
-                DisplayMessage($"Stack by the name {stackName} not found", ErrorStyle);
                 return;
             }
 
@@ -110,7 +113,7 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
 
             var rowsAffected = _stacksDao.DeleteItemByName(stackToBeDeleted);
             if (rowsAffected > 0)
-                DisplayMessage($"Stack {stackName} permanently deleted", SucessStyle);
+                DisplayMessage($"Stack {stackToBeDeleted.Name} permanently deleted", SucessStyle);
             else
                 DisplayMessage($"Something went wrong\nNo changes were made", ErrorStyle);
 
