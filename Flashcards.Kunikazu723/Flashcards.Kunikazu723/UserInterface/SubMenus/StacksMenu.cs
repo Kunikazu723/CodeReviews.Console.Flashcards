@@ -63,7 +63,7 @@ public class StacksMenu : CrudMenuBase<Stack>
             DisplayMessage("Name must be UNIQUE", ErrorStyle);
         }
     }
-    public override List<Stack>? ItemViewing()
+    public override List<Stack> ItemViewing()
     {
         var stacks = _stacksDao
             .GetAllItems()
@@ -71,7 +71,7 @@ public class StacksMenu : CrudMenuBase<Stack>
         if (stacks.Count() == 0)
         {
             DisplayMessage("No stacks available", ErrorStyle);
-            return null;
+            return new List<Stack>();
         }
 
         var table = new Table()
@@ -87,8 +87,8 @@ public class StacksMenu : CrudMenuBase<Stack>
 
     public override void ItemDeletion()
     {
-        List<Stack>? stacks = ItemViewing();
-        if (stacks is null)
+        List<Stack> stacks = ItemViewing();
+        if (stacks.Count() == 0)
         {
             return;
         }
@@ -120,8 +120,8 @@ public class StacksMenu : CrudMenuBase<Stack>
     }
     public override void ItemUpdating()
     {
-        List<Stack>? stacks = ItemViewing();
-        if (stacks is null)
+        List<Stack> stacks = ItemViewing();
+        if (stacks.Count() == 0)
         {
             return;
         }

@@ -8,7 +8,7 @@ public abstract class CrudMenuBase<T> : BaseMenu<CrudMenuOptions> where T: class
     public abstract void ItemInsertion();
     public abstract void ItemDeletion();
     public abstract void ItemUpdating();
-    public abstract List<T>? ItemViewing();
+    public abstract List<T> ItemViewing();
     protected override bool RunOperationAndStayAtMenu(CrudMenuOptions option)
     {
         switch (option)
