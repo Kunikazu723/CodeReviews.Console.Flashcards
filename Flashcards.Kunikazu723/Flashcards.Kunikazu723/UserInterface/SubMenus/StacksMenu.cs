@@ -68,12 +68,26 @@ namespace Flashcards.Kunikazu723.UserInterface.SubMenus
 
         public override void ItemDeletion()
         {
+            var cancelDeletionOption = "CANCEL";
             List<Stack>? stacks = ItemViewing();
             if (stacks is null)
             {
                 return;
             }
-            var stackName = AnsiConsole.Ask<string>($"[{PromptStyle.ToMarkup()}]Enter the stack [blue]Name[/] you wish to delete[/]");
+
+            var stackName = AnsiConsole.Prompt(
+                new TextPrompt<string>("")
+                    .PromptStyle(PromptStyle)
+                    .DefaultValue(cancelDeletionOption)
+                    .DefaultValueStyle(ErrorStyle)
+                    .AddChoices(stacks.Select(stack => stack.Name))
+                    .HideChoices());
+            if (stackName == cancelDeletionOption)
+            {
+                DisplayMessage("Deletion Cancelled", SucessStyle); 
+                return;
+            }
+
             Stack? stackToBeDeleted = stacks.FirstOrDefault(stack => stack.Name == stackName);
 
             if (stackToBeDeleted is null)
