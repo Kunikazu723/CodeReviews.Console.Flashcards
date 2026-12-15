@@ -78,7 +78,7 @@ public class Seeder
     {
         var stacks = _stacksDao.GetAllItems();
         var startDate = new DateTime(2023, 12, 01);
-        var rng = new Random();
+        var rng = Random.Shared;
         var studySessions = new List<StudySession>();
         for (int i = 0; i < 100; i++)
         {
