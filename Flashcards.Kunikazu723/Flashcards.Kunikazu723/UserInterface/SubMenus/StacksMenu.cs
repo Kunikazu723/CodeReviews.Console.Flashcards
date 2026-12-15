@@ -40,7 +40,7 @@ public class StacksMenu : CrudMenuBase<Stack>
                 .HideChoices());
         if (chosenStackName == cancelDeletionOption)
         {
-            DisplayMessage("Operation Cancelled", SucessStyle);
+            DisplayMessage("Operation Cancelled", SuccessStyle);
             return null;
         }
         return stacks.First(stack => stack.Name == chosenStackName);
@@ -56,7 +56,7 @@ public class StacksMenu : CrudMenuBase<Stack>
             {
                 Name = stackName,
             });
-            DisplayMessage($"Stack {stackName} Inserted Successfully!", SucessStyle);
+            DisplayMessage($"Stack {stackName} Inserted Successfully!", SuccessStyle);
         }
         catch (SqlException sqlEx) when (sqlEx.Number is 2627 or 2601)
         {
@@ -113,7 +113,7 @@ public class StacksMenu : CrudMenuBase<Stack>
 
         var rowsAffected = _stacksDao.DeleteItemByName(stackToBeDeleted);
         if (rowsAffected > 0)
-            DisplayMessage($"Stack {stackToBeDeleted.Name} permanently deleted", SucessStyle);
+            DisplayMessage($"Stack {stackToBeDeleted.Name} permanently deleted", SuccessStyle);
         else
             DisplayMessage($"Something went wrong\nNo changes were made", ErrorStyle);
 
@@ -160,6 +160,6 @@ public class StacksMenu : CrudMenuBase<Stack>
         }
         stack.Name = newName;
         _stacksDao.UpdateItem(stack);
-        DisplayMessage("Stack Updated successfully", SucessStyle);
+        DisplayMessage("Stack Updated successfully", SuccessStyle);
     }
 }

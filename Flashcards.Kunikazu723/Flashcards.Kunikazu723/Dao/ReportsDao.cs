@@ -13,7 +13,7 @@ public class ReportsDao
         _connectionString = connectionString;
     }
 
-    public List<MonthlyAggregatorReportDto> GetAmounSessionPerMonthReport(int selectedYear)
+    public List<MonthlyAggregatorReportDto> GetAmountSessionPerMonthReport(int selectedYear)
     {
         var sql = @"SELECT StackName, 
                         [1] AS Jan, 

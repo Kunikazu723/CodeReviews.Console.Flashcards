@@ -79,7 +79,7 @@ public class ReportsMenu : BaseMenu<ReportMenuOptions>
         switch (reportType)
         {
             case ReportMenuOptions.SessionsPerMonthPerStack:
-                reportRows = _reportsDao.GetAmounSessionPerMonthReport(chosenYear.Value);
+                reportRows = _reportsDao.GetAmountSessionPerMonthReport(chosenYear.Value);
                 reportLabel = "Amount of Sessions";
                 break;
             case ReportMenuOptions.AvgScorePerMonthPerStack:

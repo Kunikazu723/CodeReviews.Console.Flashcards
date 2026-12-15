@@ -41,7 +41,7 @@ public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
         };
 
         _flashcardsDao.InsertItem(flashcard);
-        DisplayMessage("Flashcard created Successfully", SucessStyle);
+        DisplayMessage("Flashcard created Successfully", SuccessStyle);
     }
 
     public override List<FlashcardDto> ItemViewing()
@@ -96,7 +96,7 @@ public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
         int rowsAffected = _flashcardsDao.DeleteItem(selectedFlashcardDto);
         if (rowsAffected > 0)
         {
-            DisplayMessage("Flashcard successfully deleted", SucessStyle);
+            DisplayMessage("Flashcard successfully deleted", SuccessStyle);
 
             AnsiConsole.MarkupLine("[green][/]");
         }
@@ -139,7 +139,7 @@ public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
         int affectedRows = _flashcardsDao.UpdateItem(newFlashcard);
         if (affectedRows > 0)
         {
-            DisplayMessage("Flashcard updated successfully!", SucessStyle);
+            DisplayMessage("Flashcard updated successfully!", SuccessStyle);
         }
         else
         {

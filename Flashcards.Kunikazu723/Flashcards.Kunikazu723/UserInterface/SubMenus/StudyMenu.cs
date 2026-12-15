@@ -113,7 +113,7 @@ public class StudyMenu : BaseMenu<StudyAreaOptions>
         AnsiConsole.MarkupLine($"[bold yellow]Final Score -> {finalScore}%[/]");
         if (correctAnswers == totalQuestions)
         {
-            DisplayMessage("You Aced it! Congratulations!", SucessStyle);
+            DisplayMessage("You Aced it! Congratulations!", SuccessStyle);
         }
 
         if (rowsAffected == 0)

@@ -21,7 +21,7 @@ public abstract class BaseMenu<TEnumOptions> where TEnumOptions : struct, Enum
         foreground: Color.Grey
         );
 
-    protected static readonly Style SucessStyle = new Style(
+    protected static readonly Style SuccessStyle = new Style(
         foreground: Color.Green,
         decoration: Decoration.Bold
         );
@@ -56,7 +56,7 @@ public abstract class BaseMenu<TEnumOptions> where TEnumOptions : struct, Enum
             }
             catch (Exception ex)
             {
-                DisplayMessage($"An error has occured:\n\t{ex.Message}", ErrorStyle);
+                DisplayMessage($"An error has occurred:\n\t{ex.Message}", ErrorStyle);
             }
             if (satyAtMenu && PauseAfterOperation)
             {
@@ -81,7 +81,7 @@ public abstract class BaseMenu<TEnumOptions> where TEnumOptions : struct, Enum
         }
         catch (FileNotFoundException)
         {
-            AnsiConsole.MarkupLine($"[{ErrorStyle.ToMarkup()}]Warning: Figlet Font file [{HintStyle.ToMarkup()}]{fontFilePath}[/] not found, dispalying default font[/]");
+            AnsiConsole.MarkupLine($"[{ErrorStyle.ToMarkup()}]Warning: Figlet Font file [{HintStyle.ToMarkup()}]{fontFilePath}[/] not found, displaying default font[/]");
             font = FigletFont.Default;
         }
         
