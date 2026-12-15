@@ -25,7 +25,7 @@ public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
     public override void ItemInsertion()
     {
         Stack? targetStack = _stackSelector.PromptForStack();
-        if (targetStack is null) 
+        if (targetStack is null)
         {
             return;
         }
@@ -64,7 +64,7 @@ public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
     {
         List<FlashcardDto> flashcardDtos = ItemViewing();
         var selectedId = AnsiConsole.Ask<int>($"[{PromptStyle.ToMarkup()}]Enter the Id from the flashcard to select it[/]");
-        
+
         FlashcardDto? selectedDto = flashcardDtos.FirstOrDefault(flashcardDto => flashcardDto.PresentationId == selectedId);
         if (selectedDto is null)
         {

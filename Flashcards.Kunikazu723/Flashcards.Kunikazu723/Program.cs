@@ -11,7 +11,7 @@ var config = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json")
     .Build();
 
-string connectionString = config.GetConnectionString("DefaultConnection") 
+string connectionString = config.GetConnectionString("DefaultConnection")
     ?? throw new ArgumentException("Connection string is null");
 
 var tableBuilder = new TableBuilder(connectionString);

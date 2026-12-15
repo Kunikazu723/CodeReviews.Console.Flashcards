@@ -46,7 +46,7 @@ public class FlashcardsDao : IFlashcardReader, IDatabaseReader<FlashcardDto>
     {
         var sql = "SELECT * FROM Flashcards WHERE StackId = @stackId";
         using var connection = new SqlConnection(_connectionString);
-        return connection.Query<Flashcard>(sql, new {StackId = stackId}).ToList();
+        return connection.Query<Flashcard>(sql, new { StackId = stackId }).ToList();
     }
 
     public int InsertMany(List<Flashcard> flashcardsToInsert)

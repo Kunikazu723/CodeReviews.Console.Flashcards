@@ -142,7 +142,7 @@ public class StacksMenu : CrudMenuBase<Stack>
                     {
                         return ValidationResult.Error("Name already assigned to a different Stack");
                     }
-                    
+
                     return ValidationResult.Success();
                 }));
         var table = new Table()

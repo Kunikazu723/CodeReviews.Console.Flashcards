@@ -84,7 +84,7 @@ public abstract class BaseMenu<TEnumOptions> where TEnumOptions : struct, Enum
             AnsiConsole.MarkupLine($"[{ErrorStyle.ToMarkup()}]Warning: Figlet Font file [{HintStyle.ToMarkup()}]{fontFilePath}[/] not found, displaying default font[/]");
             font = FigletFont.Default;
         }
-        
+
         var banner = new FigletText(font, text)
             .Color(Color.Aqua);
         AnsiConsole.Write(banner);

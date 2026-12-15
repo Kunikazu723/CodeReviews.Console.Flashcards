@@ -68,7 +68,7 @@ public class StudyMenu : BaseMenu<StudyAreaOptions>
         }
 
         List<Flashcard> flashcards = _flashcardReader.GetFlashcardsByStackId(chosenStack.Id);
-        if (flashcards.Count  == 0)
+        if (flashcards.Count == 0)
         {
             DisplayMessage($"No flashcards available for stack {chosenStack.Name}", ErrorStyle);
             return;
@@ -77,7 +77,7 @@ public class StudyMenu : BaseMenu<StudyAreaOptions>
         int correctAnswers = 0;
         int totalQuestions = shuffledFlashcards.Count;
 
-        foreach ( Flashcard flashcard in shuffledFlashcards)
+        foreach (Flashcard flashcard in shuffledFlashcards)
         {
             var (left, top) = Console.GetCursorPosition();
 
@@ -94,11 +94,11 @@ public class StudyMenu : BaseMenu<StudyAreaOptions>
             AnsiConsole.Write(panel);
 
             bool incrementScore = AnsiConsole.Confirm($"[{PromptStyle.ToMarkup()}]Remembered correctly?[/]");
-            if (incrementScore) 
+            if (incrementScore)
                 correctAnswers++;
 
             Console.SetCursorPosition(left, top);
-            Console.Write("\x1b[0J"); 
+            Console.Write("\x1b[0J");
         }
 
         decimal finalScore = CalculateFinalScore(correctAnswers, totalQuestions);

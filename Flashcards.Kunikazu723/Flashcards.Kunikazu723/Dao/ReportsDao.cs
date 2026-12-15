@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 
 namespace Flashcards.Kunikazu723.Dao;
 
-public class ReportsDao 
+public class ReportsDao
 {
     private readonly string _connectionString;
 
@@ -43,7 +43,7 @@ public class ReportsDao
 	                        FOR MonthNum IN ([1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12])
                         ) AS PivotTable";
         using var connection = new SqlConnection(_connectionString);
-        return connection.Query<MonthlyAggregatorReportDto>(sql, new {Year = selectedYear}).ToList();
+        return connection.Query<MonthlyAggregatorReportDto>(sql, new { Year = selectedYear }).ToList();
     }
     public List<MonthlyAggregatorReportDto> GetAvgScorePerMonthPerStackReport(int selectedYear)
     {
@@ -75,7 +75,7 @@ public class ReportsDao
 	                        FOR MonthNum IN ([1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12])
                         ) AS PivotTable";
         using var connection = new SqlConnection(_connectionString);
-        return connection.Query<MonthlyAggregatorReportDto>(sql, new {Year = selectedYear}).ToList();
+        return connection.Query<MonthlyAggregatorReportDto>(sql, new { Year = selectedYear }).ToList();
     }
 
     public List<int> GetAvailableSessionYears()

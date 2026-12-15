@@ -3,7 +3,7 @@ using Spectre.Console;
 
 namespace Flashcards.Kunikazu723.UserInterface.BaseClasses;
 
-public abstract class CrudMenuBase<T> : BaseMenu<CrudMenuOptions> where T: class
+public abstract class CrudMenuBase<T> : BaseMenu<CrudMenuOptions> where T : class
 {
     public abstract void ItemInsertion();
     public abstract void ItemDeletion();

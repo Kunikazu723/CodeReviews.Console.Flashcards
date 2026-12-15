@@ -60,7 +60,7 @@ public class Seeder
     {
         if (!doSeedDatabase || _stacksDao.GetStackCount() > 0)
             return;
-        
+
         List<string> stackNames = _stacksWithFlashcards.Keys.ToList();
         foreach (string stackName in stackNames)
         {
@@ -70,7 +70,7 @@ public class Seeder
         }
 
         var studySessionsToInsert = GenerateStudySessions();
-        _studySessionsDao .InsertMany(studySessionsToInsert);
+        _studySessionsDao.InsertMany(studySessionsToInsert);
         return;
     }
 
