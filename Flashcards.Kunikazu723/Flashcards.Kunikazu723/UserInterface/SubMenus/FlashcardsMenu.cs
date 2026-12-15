@@ -93,7 +93,7 @@ public class FlashcardsMenu : CrudMenuBase<FlashcardDto>
             return;
         }
 
-        int rowsAffected = _flashcardsDao.DeleteItem(selectedFlashcardDto);
+        int rowsAffected = _flashcardsDao.DeleteItemById(selectedFlashcardDto);
         if (rowsAffected > 0)
         {
             DisplayMessage("Flashcard successfully deleted", SuccessStyle);

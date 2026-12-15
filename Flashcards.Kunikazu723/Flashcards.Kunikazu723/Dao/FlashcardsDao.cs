@@ -28,7 +28,7 @@ public class FlashcardsDao : IFlashcardReader, IDatabaseReader<FlashcardDto>
         return connection.Query<FlashcardDto>(sql).ToList();
     }
 
-    public int DeleteItem(FlashcardDto flashcardDto)
+    public int DeleteItemById(FlashcardDto flashcardDto)
     {
         var sql = "DELETE FROM Flashcards WHERE Id = @Id";
         using var connection = new SqlConnection(_connectionString);
