@@ -1,10 +1,9 @@
-﻿namespace Flashcards.Kunikazu723.UserInterface.Enums
+﻿namespace Flashcards.Kunikazu723.UserInterface.Enums;
+
+public enum MainMenuOptions
 {
-    public enum MainMenuOptions
-    {
-        StudySession,
-        ManageStacks,
-        ManageFlashcards,
-        Exit
-    }
+    StudySession,
+    ManageStacks,
+    ManageFlashcards,
+    Exit
 }

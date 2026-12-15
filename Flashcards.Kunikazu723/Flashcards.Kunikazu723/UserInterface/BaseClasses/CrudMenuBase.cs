@@ -1,37 +1,36 @@
 ﻿using Flashcards.Kunikazu723.UserInterface.Enums;
 using Spectre.Console;
 
-namespace Flashcards.Kunikazu723.UserInterface.BaseClasses
+namespace Flashcards.Kunikazu723.UserInterface.BaseClasses;
+
+public abstract class CrudMenuBase<T> : BaseMenu<CrudMenuOptions> where T: class
 {
-    public abstract class CrudMenuBase<T> : BaseMenu<CrudMenuOptions> where T: class
+    public abstract void ItemInsertion();
+    public abstract void ItemDeletion();
+    public abstract void ItemUpdating();
+    public abstract List<T>? ItemViewing();
+    protected override bool RunOperationAndStayAtMenu(CrudMenuOptions option)
     {
-        public abstract void ItemInsertion();
-        public abstract void ItemDeletion();
-        public abstract void ItemUpdating();
-        public abstract List<T>? ItemViewing();
-        protected override bool RunOperationAndStayAtMenu(CrudMenuOptions option)
+        switch (option)
         {
-            switch (option)
-            {
-                case Enums.CrudMenuOptions.Insert:
-                    ItemInsertion();
-                    break;
-                case Enums.CrudMenuOptions.GetAll:
-                    ItemViewing();
-                    break;
-                case Enums.CrudMenuOptions.Update:
-                    ItemUpdating();
-                    break;
-                case Enums.CrudMenuOptions.Delete:
-                    ItemDeletion();
-                    break;
-                case Enums.CrudMenuOptions.Cancel:
-                    return false;
-                default:
-                    AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
-                    break;
-            }
-            return true;
+            case Enums.CrudMenuOptions.Insert:
+                ItemInsertion();
+                break;
+            case Enums.CrudMenuOptions.GetAll:
+                ItemViewing();
+                break;
+            case Enums.CrudMenuOptions.Update:
+                ItemUpdating();
+                break;
+            case Enums.CrudMenuOptions.Delete:
+                ItemDeletion();
+                break;
+            case Enums.CrudMenuOptions.Cancel:
+                return false;
+            default:
+                AnsiConsole.MarkupLine("[bold red]Invalid Option[/]");
+                break;
         }
+        return true;
     }
 }

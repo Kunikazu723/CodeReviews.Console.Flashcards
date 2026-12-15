@@ -1,10 +1,9 @@
-﻿namespace Flashcards.Kunikazu723.UserInterface.Enums
+﻿namespace Flashcards.Kunikazu723.UserInterface.Enums;
+
+public enum StudyAreaOptions
 {
-    public enum StudyAreaOptions
-    {
-        StudyStacks,
-        SeeStudyHistory,
-        ReportsMenu,
-        Exit
-    }
+    StudyStacks,
+    SeeStudyHistory,
+    ReportsMenu,
+    Exit
 }

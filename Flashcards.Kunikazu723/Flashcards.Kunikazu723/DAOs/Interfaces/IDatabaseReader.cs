@@ -1,7 +1,6 @@
-﻿namespace Flashcards.Kunikazu723.DAOs.Interfaces
+﻿namespace Flashcards.Kunikazu723.DAOs.Interfaces;
+
+public interface IDatabaseReader<T> where T : class
 {
-    public interface IDatabaseReader<T> where T : class
-    {
-        public List<T> GetAllItems();
-    }
+    public List<T> GetAllItems();
 }

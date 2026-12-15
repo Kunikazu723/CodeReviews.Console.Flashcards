@@ -2,20 +2,20 @@
 using Flashcards.Kunikazu723.DTO;
 using Microsoft.Data.SqlClient;
 
-namespace Flashcards.Kunikazu723.DAOs
+namespace Flashcards.Kunikazu723.DAOs;
+
+public class ReportsDao 
 {
-    public class ReportsDao 
+    private readonly string _connectionString;
+
+    public ReportsDao(string connectionString)
     {
-        private readonly string _connectionString;
+        _connectionString = connectionString;
+    }
 
-        public ReportsDao(string connectionString)
-        {
-            _connectionString = connectionString;
-        }
-
-        public List<MonthlyAggregatorReportDto> GetAmounSessionPerMonthReport(int selectedYear)
-        {
-            var sql = @"SELECT StackName, 
+    public List<MonthlyAggregatorReportDto> GetAmounSessionPerMonthReport(int selectedYear)
+    {
+        var sql = @"SELECT StackName, 
                         [1] AS Jan, 
                         [2] AS Feb, 
                         [3] AS Mar, 
@@ -42,12 +42,12 @@ namespace Flashcards.Kunikazu723.DAOs
 	                        COUNT(SessionToCount)
 	                        FOR MonthNum IN ([1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12])
                         ) AS PivotTable";
-            using var connection = new SqlConnection(_connectionString);
-            return connection.Query<MonthlyAggregatorReportDto>(sql, new {Year = selectedYear}).ToList();
-        }
-        public List<MonthlyAggregatorReportDto> GetAvgScorePerMonthPerStackReport(int selectedYear)
-        {
-            var sql = @"SELECT StackName, 
+        using var connection = new SqlConnection(_connectionString);
+        return connection.Query<MonthlyAggregatorReportDto>(sql, new {Year = selectedYear}).ToList();
+    }
+    public List<MonthlyAggregatorReportDto> GetAvgScorePerMonthPerStackReport(int selectedYear)
+    {
+        var sql = @"SELECT StackName, 
                         CAST(ISNULL([1], 0) AS DECIMAL(5,2)) AS Jan, 
                         CAST(ISNULL([2], 0) AS DECIMAL(5,2)) AS Feb, 
                         CAST(ISNULL([3], 0) AS DECIMAL(5,2)) AS Mar, 
@@ -74,15 +74,14 @@ namespace Flashcards.Kunikazu723.DAOs
 	                        AVG(ScoreToAvg)
 	                        FOR MonthNum IN ([1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12])
                         ) AS PivotTable";
-            using var connection = new SqlConnection(_connectionString);
-            return connection.Query<MonthlyAggregatorReportDto>(sql, new {Year = selectedYear}).ToList();
-        }
+        using var connection = new SqlConnection(_connectionString);
+        return connection.Query<MonthlyAggregatorReportDto>(sql, new {Year = selectedYear}).ToList();
+    }
 
-        public List<int> GetAvailableSessionYears()
-        {
-            var sql = @"SELECT DISTINCT YEAR(CreatedAt) AS [Year] FROM StudySessions;";
-            using var connection = new SqlConnection(_connectionString);
-            return connection.Query<int>(sql).ToList();
-        }
+    public List<int> GetAvailableSessionYears()
+    {
+        var sql = @"SELECT DISTINCT YEAR(CreatedAt) AS [Year] FROM StudySessions;";
+        using var connection = new SqlConnection(_connectionString);
+        return connection.Query<int>(sql).ToList();
     }
 }

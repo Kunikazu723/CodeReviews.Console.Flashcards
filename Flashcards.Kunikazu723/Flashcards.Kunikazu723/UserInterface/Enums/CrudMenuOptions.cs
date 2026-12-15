@@ -1,12 +1,11 @@
-﻿namespace Flashcards.Kunikazu723.UserInterface.Enums
+﻿namespace Flashcards.Kunikazu723.UserInterface.Enums;
+
+public enum CrudMenuOptions
 {
-    public enum CrudMenuOptions
-    {
-        Insert,
-        GetAll,
-        Update,
-        Delete,
-        Cancel
-        
-    }
+    Insert,
+    GetAll,
+    Update,
+    Delete,
+    Cancel
+    
 }

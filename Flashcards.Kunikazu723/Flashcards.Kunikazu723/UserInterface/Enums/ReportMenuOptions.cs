@@ -1,9 +1,8 @@
-﻿namespace Flashcards.Kunikazu723.UserInterface.Enums
+﻿namespace Flashcards.Kunikazu723.UserInterface.Enums;
+
+public enum ReportMenuOptions
 {
-    public enum ReportMenuOptions
-    {
-        SessionsPerMonthPerStack,
-        AvgScorePerMonthPerStack,
-        Exit
-    }
+    SessionsPerMonthPerStack,
+    AvgScorePerMonthPerStack,
+    Exit
 }

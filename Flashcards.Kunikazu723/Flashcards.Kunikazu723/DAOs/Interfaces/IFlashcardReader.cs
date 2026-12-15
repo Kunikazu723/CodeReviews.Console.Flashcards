@@ -1,9 +1,8 @@
 ﻿using Flashcards.Kunikazu723.Models;
 
-namespace Flashcards.Kunikazu723.DAOs.Interfaces
+namespace Flashcards.Kunikazu723.DAOs.Interfaces;
+
+public interface IFlashcardReader
 {
-    public interface IFlashcardReader
-    {
-        List<Flashcard> GetFlashcardsByStackId(int stackId);
-    }
+    List<Flashcard> GetFlashcardsByStackId(int stackId);
 }
