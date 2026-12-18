@@ -138,16 +138,46 @@ public class StudyMenu : BaseMenu<StudyAreaOptions>
             return;
         }
 
-        var table = new Table()
-            .Title("Study History")
-            .AddColumns("Stack", "Date")
-            .AddColumn("Score", col => col.RightAligned());
+        
 
-        foreach (StudySessionDto studySession in sessions)
+        int currentPage = 1;
+        int itemsPerPage = 10;
+        int totalPages = (int)Math.Ceiling(sessions.Count / (double)itemsPerPage);
+        var cursorPos = Console.GetCursorPosition();
+        while (true)
         {
-            table.AddRow(studySession.StackName, studySession.CreatedAt.ToString(), studySession.Score.ToString());
+            var table = new Table()
+                .Title("Study History")
+                .AddColumns("Stack", "Date")
+                .AddColumn("Score", col => col.RightAligned());
+
+            IEnumerable<StudySessionDto> paginatedHistory = sessions
+                .Skip((currentPage - 1)* itemsPerPage)
+                .Take(itemsPerPage);
+            foreach (StudySessionDto studySession in paginatedHistory)
+            {
+                table.AddRow(studySession.StackName, studySession.CreatedAt.ToString(), studySession.Score.ToString());
+            }
+            Console.SetCursorPosition(cursorPos.Left, cursorPos.Top);
+            Console.Write("\x1b[0J");
+
+            AnsiConsole.Write(table);
+            DisplayMessage("ESC to Leave\nLEFT and RIGHT arrows to navigate", HintStyle);
+            var key = Console.ReadKey(intercept: true).Key;
+            if (key == ConsoleKey.LeftArrow && currentPage > 1)
+            {
+                currentPage--;
+            }
+            else if (key == ConsoleKey.RightArrow && currentPage < totalPages)
+            {
+                currentPage++;
+            }
+            else if (key == ConsoleKey.Escape)
+            {
+                return;
+            }
+
         }
-        AnsiConsole.Write(table);
     }
 
 
